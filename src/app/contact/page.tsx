@@ -17,6 +17,12 @@ type FormErrors = {
   terms?: FieldError;
 };
 
+// Shared look for the text fields. The outline is dark enough to see on white.
+const fieldClasses = (hasError: boolean): string =>
+  `mt-1 block w-full rounded-md border bg-white px-3 py-2 text-gray-900 shadow-sm focus:outline-none focus:ring-2 ${
+    hasError ? 'border-red-600 focus:ring-red-600' : 'border-gray-500 focus:border-primary-500 focus:ring-primary-500'
+  }`;
+
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -413,11 +419,7 @@ export default function ContactPage() {
                           aria-invalid={formErrors.first_name ? "true" : "false"}
                           aria-describedby={formErrors.first_name ? "first_name-error" : undefined}
                           required
-                          className={`mt-1 block w-full rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                            formErrors.first_name 
-                              ? 'border-red-300 text-red-900 placeholder-red-300' 
-                              : 'border-gray-300 focus:border-primary-500'
-                          }`}
+                          className={fieldClasses(Boolean(formErrors.first_name))}
                         />
                         {formErrors.first_name && (
                           <p className="mt-1 text-sm text-red-600" id="first_name-error">
@@ -440,11 +442,7 @@ export default function ContactPage() {
                           aria-invalid={formErrors.last_name ? "true" : "false"}
                           aria-describedby={formErrors.last_name ? "last_name-error" : undefined}
                           required
-                          className={`mt-1 block w-full rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                            formErrors.last_name 
-                              ? 'border-red-300 text-red-900 placeholder-red-300' 
-                              : 'border-gray-300 focus:border-primary-500'
-                          }`}
+                          className={fieldClasses(Boolean(formErrors.last_name))}
                         />
                         {formErrors.last_name && (
                           <p className="mt-1 text-sm text-red-600" id="last_name-error">
@@ -469,11 +467,7 @@ export default function ContactPage() {
                         aria-invalid={formErrors.email ? "true" : "false"}
                         aria-describedby={formErrors.email ? "email-error" : undefined}
                         required
-                        className={`mt-1 block w-full rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                          formErrors.email 
-                            ? 'border-red-300 text-red-900 placeholder-red-300' 
-                            : 'border-gray-300 focus:border-primary-500'
-                        }`}
+                        className={fieldClasses(Boolean(formErrors.email))}
                       />
                       {formErrors.email && (
                         <p className="mt-1 text-sm text-red-600" id="email-error">
@@ -497,11 +491,7 @@ export default function ContactPage() {
                         aria-invalid={formErrors.subject ? "true" : "false"}
                         aria-describedby={formErrors.subject ? "subject-error" : undefined}
                         required
-                        className={`mt-1 block w-full rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                          formErrors.subject 
-                            ? 'border-red-300 text-red-900 placeholder-red-300' 
-                            : 'border-gray-300 focus:border-primary-500'
-                        }`}
+                        className={fieldClasses(Boolean(formErrors.subject))}
                       />
                       {formErrors.subject && (
                         <p className="mt-1 text-sm text-red-600" id="subject-error">
@@ -525,11 +515,7 @@ export default function ContactPage() {
                         aria-invalid={formErrors.message ? "true" : "false"}
                         aria-describedby={formErrors.message ? "message-error" : undefined}
                         required
-                        className={`mt-1 block w-full rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent h-[200px] ${
-                          formErrors.message 
-                            ? 'border-red-300 text-red-900 placeholder-red-300' 
-                            : 'border-gray-300 focus:border-primary-500'
-                        }`}
+                        className={`${fieldClasses(Boolean(formErrors.message))} h-[200px]`}
                       ></textarea>
                       {formErrors.message && (
                         <p className="mt-1 text-sm text-red-600" id="message-error">
