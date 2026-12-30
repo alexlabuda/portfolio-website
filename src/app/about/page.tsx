@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getAssetPath } from '../utils/paths';
-import { FaPython, FaDatabase, FaChartBar, FaGraduationCap, FaUniversity, FaCalendarAlt, FaMedal, FaBriefcase, FaCode, FaChartLine, FaTrophy, FaCertificate, FaTable, FaCheck, FaEnvelope } from 'react-icons/fa';
-import { SiR, SiTensorflow, SiGooglecloud, SiTableau, SiCoursera, SiDatacamp, SiLangchain } from 'react-icons/si';
+import { FaChartBar, FaGraduationCap, FaUniversity, FaCalendarAlt, FaMedal, FaBriefcase, FaCode, FaChartLine, FaTrophy, FaCertificate, FaCheck, FaEnvelope } from 'react-icons/fa';
+import { SiTensorflow, SiLangchain } from 'react-icons/si';
 import { AnimatedButton } from '@/app/components/AnimatedButton';
 
 export const metadata = {
@@ -10,12 +10,41 @@ export const metadata = {
   description: 'About Alex Labuda, Data Scientist, Marketing Science, at Butler/Till: work experience, skills, education and resume',
 };
 
+// Grouped as on the resume (public/documents/resume.pdf). Update both together.
+const skillGroups = [
+  {
+    name: 'Measurement',
+    skills: 'Bayesian marketing mix modeling (PyMC), incrementality testing, lift studies, causal inference, multi-touch attribution, forecasting, segmentation',
+  },
+  {
+    name: 'Healthcare data',
+    skills: 'Crossix, Experian, HCP (healthcare professional), audience and demographic data',
+  },
+  {
+    name: 'Channels',
+    skills: 'Linear TV, CTV/OTT, online video, paid search, paid social, display, email, point of care, EHR (electronic health records), field rep calls',
+  },
+  {
+    name: 'Data and engineering',
+    skills: 'SQL, Snowflake, Python, R, Google Cloud, GA4, MLflow, Quarto, GitHub',
+  },
+  {
+    name: 'Reporting',
+    skills: 'Tableau, executive readouts, client presentations',
+  },
+  {
+    name: 'AI',
+    skills: 'LLM pipelines, Claude Code agent workflows',
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="bg-white py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="lg:flex lg:items-start lg:gap-12">
-          <div className="lg:w-1/3">
+        {/* Phones: photo, bio and experience, then skills. Large screens: photo and skills on the left. */}
+        <div className="lg:grid lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:gap-x-12">
+          <div>
             <div className="aspect-w-3 aspect-h-4 rounded-lg overflow-hidden bg-gray-100 mb-8">
               <Image
                 src={getAssetPath('/images/alex-labuda-portrait.jpg')}
@@ -26,199 +55,9 @@ export default function AboutPage() {
                 priority
               />
             </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md border border-primary-100 mb-8">
-              <h3 className="text-lg font-bold text-gray-900 mb-5 flex items-center">
-                <span className="inline-block w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-2">
-                  <FaChartBar className="text-primary-600" />
-                </span>
-                Core Skills
-              </h3>
-              <div className="space-y-5">
-                <div className="group">
-                  <div className="flex justify-between mb-2 items-center">
-                    <div className="flex items-center">
-                      <FaPython className="text-primary-700 mr-2 text-xl" />
-                      <span className="text-gray-800 font-medium">Python</span>
-                    </div>
-                    <span className="text-primary-700 font-medium bg-primary-50 px-2 py-1 rounded-md text-sm">95%</span>
-                  </div>
-                  <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-700 rounded-full transition-all duration-500 group-hover:from-primary-600 group-hover:to-primary-800" 
-                      style={{ width: '95%' }}
-                    ></div>
-                  </div>
-                </div>
-
-                <div className="group">
-                  <div className="flex justify-between mb-2 items-center">
-                    <div className="flex items-center">
-                      <SiR className="text-primary-700 mr-2 text-xl" />
-                      <span className="text-gray-800 font-medium">R</span>
-                    </div>
-                    <span className="text-primary-700 font-medium bg-primary-50 px-2 py-1 rounded-md text-sm">85%</span>
-                  </div>
-                  <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-700 rounded-full transition-all duration-500 group-hover:from-primary-600 group-hover:to-primary-800" 
-                      style={{ width: '85%' }}
-                    ></div>
-                  </div>
-                </div>
-
-                <div className="group">
-                  <div className="flex justify-between mb-2 items-center">
-                    <div className="flex items-center">
-                      <FaDatabase className="text-primary-700 mr-2 text-xl" />
-                      <span className="text-gray-800 font-medium">SQL</span>
-                    </div>
-                    <span className="text-primary-700 font-medium bg-primary-50 px-2 py-1 rounded-md text-sm">90%</span>
-                  </div>
-                  <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-700 rounded-full transition-all duration-500 group-hover:from-primary-600 group-hover:to-primary-800" 
-                      style={{ width: '90%' }}
-                    ></div>
-                  </div>
-                </div>
-
-                <div className="group">
-                  <div className="flex justify-between mb-2 items-center">
-                    <div className="flex items-center">
-                      <SiTensorflow className="text-primary-700 mr-2 text-xl" />
-                      <span className="text-gray-800 font-medium">Machine Learning</span>
-                    </div>
-                    <span className="text-primary-700 font-medium bg-primary-50 px-2 py-1 rounded-md text-sm">92%</span>
-                  </div>
-                  <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-700 rounded-full transition-all duration-500 group-hover:from-primary-600 group-hover:to-primary-800" 
-                      style={{ width: '92%' }}
-                    ></div>
-                  </div>
-                </div>
-
-                <div className="group">
-                  <div className="flex justify-between mb-2 items-center">
-                    <div className="flex items-center">
-                      <FaChartBar className="text-primary-700 mr-2 text-xl" />
-                      <span className="text-gray-800 font-medium">Tableau</span>
-                    </div>
-                    <span className="text-primary-700 font-medium bg-primary-50 px-2 py-1 rounded-md text-sm">80%</span>
-                  </div>
-                  <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-700 rounded-full transition-all duration-500 group-hover:from-primary-600 group-hover:to-primary-800" 
-                      style={{ width: '80%' }}
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md border border-accent-100 mb-8">
-              <h3 className="text-lg font-bold text-gray-900 mb-5 flex items-center">
-                <span className="inline-block w-8 h-8 rounded-full bg-accent-100 flex items-center justify-center mr-2">
-                  <FaGraduationCap className="text-accent-700" />
-                </span>
-                Education
-              </h3>
-              <div className="space-y-6">
-                <div className="group bg-white p-4 rounded-lg border border-accent-100 transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02]">
-                  <div className="flex items-start mb-2">
-                    <div className="flex-shrink-0 mt-1">
-                      <span className="inline-block w-10 h-10 rounded-full bg-accent-50 flex items-center justify-center">
-                        <FaUniversity className="text-accent-600" />
-                      </span>
-                    </div>
-                    <div className="ml-3">
-                      <h4 className="font-semibold text-gray-900">Bachelor of Science - BS</h4>
-                      <p className="text-primary-700 font-medium">Double Major: Data Analytics & Finance</p>
-                      <div className="mt-2 space-y-1.5">
-                        <p className="text-gray-700 flex items-center">
-                          <span className="font-medium">SUNY New Paltz</span>
-                        </p>
-                        <p className="text-gray-600 text-sm flex items-center">
-                          <FaCalendarAlt className="text-accent-500 mr-1.5" />
-                          <span>2019 - 2021</span>
-                        </p>
-                        <p className="text-gray-600 text-sm flex items-center">
-                          <FaMedal className="text-accent-500 mr-1.5" />
-                          <span>Grade: 3.97</span>
-                        </p>
-                        <p className="text-gray-600 text-sm mt-1 pl-0.5">
-                          Activities: Analytics teaching assistant and tutor
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="group bg-white p-4 rounded-lg border border-accent-100 transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02]">
-                  <div className="flex items-start mb-2">
-                    <div className="flex-shrink-0 mt-1">
-                      <span className="inline-block w-10 h-10 rounded-full bg-accent-50 flex items-center justify-center">
-                        <FaUniversity className="text-accent-600" />
-                      </span>
-                    </div>
-                    <div className="ml-3">
-                      <h4 className="font-semibold text-gray-900">Associate of Arts and Sciences - AAS</h4>
-                      <p className="text-primary-700 font-medium">Liberal Arts and Sciences</p>
-                      <div className="mt-2 space-y-1.5">
-                        <p className="text-gray-700 flex items-center">
-                          <span className="font-medium">SUNY Orange</span>
-                        </p>
-                        <p className="text-gray-600 text-sm flex items-center">
-                          <FaCalendarAlt className="text-accent-500 mr-1.5" />
-                          <span>2010 - 2012</span>
-                        </p>
-                        <p className="text-gray-600 text-sm mt-1 pl-0.5">
-                          Activities: 2011 Political Club Treasurer
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md border border-primary-100 mb-8 transform transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-              <div className="flex items-center">
-                <span className="inline-block w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center mr-3">
-                  <FaCheck className="text-primary-600 text-xl" />
-                </span>
-                <h3 className="text-lg font-bold text-gray-900">Download My Resume</h3>
-              </div>
-              
-              <div className="mt-4 mb-3">
-                <AnimatedButton 
-                  href={getAssetPath('/documents/resume.pdf')}
-                  text="Download PDF"
-                  download="Alex_Labuda_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  icon={
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  }
-                />
-              </div>
-              
-              <div className="flex items-center justify-center mt-3 mb-1">
-                <span className="w-2 h-2 bg-primary-400 rounded-full animate-pulse mx-0.5"></span>
-                <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse delay-300 mx-0.5"></span>
-                <span className="w-2 h-2 bg-primary-600 rounded-full animate-pulse delay-600 mx-0.5"></span>
-              </div>
-              
-              <p className="text-gray-600 text-center">
-                Get a copy of my full resume with detailed experience and qualifications.
-              </p>
-            </div>
           </div>
 
-          <div className="mt-8 lg:mt-0 lg:w-2/3">
+          <div className="lg:col-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl mb-6">About Me</h1>
             
             <div className="prose prose-lg max-w-none text-gray-600">
@@ -490,6 +329,125 @@ export default function AboutPage() {
                 icon={<FaEnvelope className="w-5 h-5" />}
                 className="max-w-[200px]"
               />
+            </div>
+          </div>
+
+          <div className="mt-12 lg:col-start-1 lg:row-start-2 lg:mt-0">
+            <div className="bg-white p-6 rounded-lg shadow-md border border-primary-100 mb-8">
+              <h3 className="text-lg font-bold text-gray-900 mb-5 flex items-center">
+                <span className="inline-block w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-2">
+                  <FaChartBar className="text-primary-600" />
+                </span>
+                Core Skills
+              </h3>
+              <dl className="space-y-4">
+                {skillGroups.map((group) => (
+                  <div key={group.name}>
+                    <dt className="font-semibold text-gray-900">{group.name}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-gray-600">{group.skills}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg shadow-md border border-accent-100 mb-8">
+              <h3 className="text-lg font-bold text-gray-900 mb-5 flex items-center">
+                <span className="inline-block w-8 h-8 rounded-full bg-accent-100 flex items-center justify-center mr-2">
+                  <FaGraduationCap className="text-accent-700" />
+                </span>
+                Education
+              </h3>
+              <div className="space-y-6">
+                <div className="group bg-white p-4 rounded-lg border border-accent-100 transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02]">
+                  <div className="flex items-start mb-2">
+                    <div className="flex-shrink-0 mt-1">
+                      <span className="inline-block w-10 h-10 rounded-full bg-accent-50 flex items-center justify-center">
+                        <FaUniversity className="text-accent-600" />
+                      </span>
+                    </div>
+                    <div className="ml-3">
+                      <h4 className="font-semibold text-gray-900">Bachelor of Science - BS</h4>
+                      <p className="text-primary-700 font-medium">Double Major: Data Analytics & Finance</p>
+                      <div className="mt-2 space-y-1.5">
+                        <p className="text-gray-700 flex items-center">
+                          <span className="font-medium">SUNY New Paltz</span>
+                        </p>
+                        <p className="text-gray-600 text-sm flex items-center">
+                          <FaCalendarAlt className="text-accent-500 mr-1.5" />
+                          <span>2019 - 2021</span>
+                        </p>
+                        <p className="text-gray-600 text-sm flex items-center">
+                          <FaMedal className="text-accent-500 mr-1.5" />
+                          <span>Grade: 3.97</span>
+                        </p>
+                        <p className="text-gray-600 text-sm mt-1 pl-0.5">
+                          Activities: Analytics teaching assistant and tutor
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group bg-white p-4 rounded-lg border border-accent-100 transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02]">
+                  <div className="flex items-start mb-2">
+                    <div className="flex-shrink-0 mt-1">
+                      <span className="inline-block w-10 h-10 rounded-full bg-accent-50 flex items-center justify-center">
+                        <FaUniversity className="text-accent-600" />
+                      </span>
+                    </div>
+                    <div className="ml-3">
+                      <h4 className="font-semibold text-gray-900">Associate of Arts and Sciences - AAS</h4>
+                      <p className="text-primary-700 font-medium">Liberal Arts and Sciences</p>
+                      <div className="mt-2 space-y-1.5">
+                        <p className="text-gray-700 flex items-center">
+                          <span className="font-medium">SUNY Orange</span>
+                        </p>
+                        <p className="text-gray-600 text-sm flex items-center">
+                          <FaCalendarAlt className="text-accent-500 mr-1.5" />
+                          <span>2010 - 2012</span>
+                        </p>
+                        <p className="text-gray-600 text-sm mt-1 pl-0.5">
+                          Activities: 2011 Political Club Treasurer
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg shadow-md border border-primary-100 mb-8 transform transition duration-300 hover:scale-[1.02] hover:shadow-lg">
+              <div className="flex items-center">
+                <span className="inline-block w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center mr-3">
+                  <FaCheck className="text-primary-600 text-xl" />
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Download My Resume</h3>
+              </div>
+              
+              <div className="mt-4 mb-3">
+                <AnimatedButton 
+                  href={getAssetPath('/documents/resume.pdf')}
+                  text="Download PDF"
+                  download="Alex_Labuda_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  icon={
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  }
+                />
+              </div>
+              
+              <div className="flex items-center justify-center mt-3 mb-1">
+                <span className="w-2 h-2 bg-primary-400 rounded-full animate-pulse mx-0.5"></span>
+                <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse delay-300 mx-0.5"></span>
+                <span className="w-2 h-2 bg-primary-600 rounded-full animate-pulse delay-600 mx-0.5"></span>
+              </div>
+              
+              <p className="text-gray-600 text-center">
+                Get a copy of my full resume with detailed experience and qualifications.
+              </p>
             </div>
           </div>
         </div>
