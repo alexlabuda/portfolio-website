@@ -70,7 +70,7 @@ const sections = [
     content: (
       <>
         <p>
-          I cleaned and validated media, lead and weather data, then modeled lead volume in R with
+          I cleaned and validated media, lead and weather data, then modeled daily lead volume in R with
           Robyn, Meta&apos;s open source media mix modeling library. The model accounts for two
           things a simple comparison of spend and leads would miss.
         </p>

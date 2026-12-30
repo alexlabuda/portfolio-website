@@ -56,7 +56,7 @@ const jobs = [
     company: 'Zion & Zion',
     dates: 'Dec 2024 – Mar 2025',
     points: [
-      "Created event-driven pipelines, classifying thousands of call transcripts each day for a national closet remodeling brand using Vertex AI and LLMs.",
+      "Created event-driven pipelines, classifying thousands of call transcripts each week for a national closet remodeling brand using Vertex AI and LLMs.",
       "Developed an advanced unsupervised learning pipeline for a multi-billion-dollar sports streaming brand to power CDPs, marketing campaigns, and personalization strategies, from feature engineering to continuous training and deployment.",
       "Mentored junior team members in Python, R, Google Cloud, machine learning operations and cloud-based deployment strategies.",
       "Led internal coding workshops to build team data analytics capabilities and foster a culture of learning.",
