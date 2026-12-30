@@ -3,6 +3,7 @@ import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
 import { Steps } from '@/app/components/case-study/Steps';
+import { ViewingPatterns } from '@/app/components/case-study/ViewingPatterns';
 import { shareCaseStudy } from '@/app/utils/share';
 
 const description =
@@ -29,24 +30,9 @@ const sections = [
         </p>
         <Figure
           title="Heavy viewers get offers, and dormant ones are left alone"
-          caption="Segments are assigned from viewing behavior and refreshed every week."
+          caption="Simulated viewing, not client data. Bigger dots mean more viewing that day. The real groups came from 19+ features, not just days watched, and are refreshed every week."
         >
-          <Rows
-            rows={[
-              {
-                term: 'Super',
-                detail: 'Retention offers, such as pausing instead of canceling, and premium feature upgrades.',
-              },
-              {
-                term: 'Across segments',
-                detail: 'Messages matched to their stage, sent through the customer data platform and email.',
-              },
-              {
-                term: 'Dormant',
-                detail: 'Kept out of re-engagement campaigns, because a reminder could prompt them to cancel.',
-              },
-            ]}
-          />
+          <ViewingPatterns />
         </Figure>
       </>
     ),

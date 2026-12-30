@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CallExample } from '@/app/components/case-study/CallExample';
 import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
@@ -26,6 +27,12 @@ const sections = [
           that varied from person to person and location to location. Each call is tagged with
           product interest, purchase intent and appointment details.
         </p>
+        <Figure
+          title="A conversation becomes three labels marketing can use"
+          caption="Invented call and labels, not client data."
+        >
+          <CallExample />
+        </Figure>
         <p>
           That data feeds the client&apos;s customer data platform, where it was designed to improve
           three things. These are projections and targets, not measured results.

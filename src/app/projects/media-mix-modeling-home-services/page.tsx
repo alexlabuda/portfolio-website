@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
-import { CarryoverChart, SaturationChart } from '@/app/components/case-study/ConceptCharts';
 import { Figure } from '@/app/components/case-study/Figure';
+import { ModelExplainer } from '@/app/components/case-study/ModelExplainer';
 import { Rows } from '@/app/components/case-study/Rows';
 import { MediaMixResults } from '@/app/components/MediaMixResults';
 import { shareCaseStudy } from '@/app/utils/share';
@@ -29,7 +29,7 @@ const sections = [
         </p>
         <Figure
           title="Leads rose where budget moved from TV to digital"
-          caption="Leads are year over year, in the markets that adopted the plan. TV was cut without a negative effect on performance."
+          caption="TV was cut without a negative effect on performance."
         >
           <MediaMixResults />
         </Figure>
@@ -67,14 +67,12 @@ const sections = [
           Robyn, Meta&apos;s open source media mix modeling library. The model accounts for two
           things a simple comparison of spend and leads would miss.
         </p>
-        <div className="grid gap-x-10 md:grid-cols-2">
-          <Figure title="An ad keeps working after it runs" caption="Illustration, not client data.">
-            <CarryoverChart />
-          </Figure>
-          <Figure title="Each extra dollar does a little less" caption="Illustration, not client data.">
-            <SaturationChart />
-          </Figure>
-        </div>
+        <Figure
+          title="Ads keep working after they run, and each extra dollar does a little less"
+          caption="Simulated, not client data. Move the sliders to see how each effect changes the leads."
+        >
+          <ModelExplainer />
+        </Figure>
         <p>
           Holidays, seasonality and weather went in as controls. Cooling and heating degree days
           captured the swings in HVAC demand that have nothing to do with advertising.
