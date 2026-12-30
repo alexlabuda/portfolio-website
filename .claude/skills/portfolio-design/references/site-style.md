@@ -36,7 +36,9 @@ class stops the particles from drawing.
 - Case studies: `max-w-5xl`, with sections in white panels over the hexagon background
 
 ## Components to reuse (`src/app/components/`)
-- `AnimatedButton`: main call to action
+- `AnimatedButton`: calls to action. One `primary` (purple) per group, `variant="secondary"`
+  (white with a purple outline) for the rest. Don't put white text on `accent-500` or
+  `accent-600`; the contrast is too low
 - `MediaMixResults`: small percent-change bar chart, used for the homepage's lead project.
   Its figures must match the media mix modeling case study
 - `TableOfContents`, `ScrollToTop`, `GradientReadingProgressBar`: case study pages
@@ -58,6 +60,4 @@ Fix these when a task touches them, and mention them otherwise.
 - Media mix modeling diagram is generic, and its labels are unreadable on phones
 - Purple and pink alternate across card grids without meaning anything
 - `TableOfContents` logs debug messages to visitors' browser consoles
-- White button text on `accent-500` (3.3:1) and `accent-600` (4.2:1) is below the 4.5:1
-  minimum. Fixed on the homepage; still on `/projects`, `/visualizations` and `/contact`
 - Several images are 600 KB to 2.2 MB, and a static export doesn't shrink them

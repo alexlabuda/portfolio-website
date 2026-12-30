@@ -306,7 +306,7 @@ export default function Home() {
               href="/visualizations"
               text="See Tableau dashboards"
               icon={<FaChartBar className="w-5 h-5" aria-hidden="true" />}
-              className="border border-primary-600 !bg-white !text-primary-600 hover:!bg-primary-50"
+              variant="secondary"
             />
           </div>
         </div>

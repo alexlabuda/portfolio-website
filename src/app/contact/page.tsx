@@ -345,7 +345,7 @@ export default function ContactPage() {
                   href="mailto:alexlabuda@gmail.com?subject=Meeting%20Request" 
                   text="Schedule a Meeting"
                   icon={<FaCalendarAlt className="h-4 w-4" />}
-                  className="!bg-accent-500 hover:!bg-accent-600 !text-white"
+                  variant="secondary"
                 />
               </div>
             </div>
