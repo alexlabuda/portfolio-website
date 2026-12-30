@@ -17,7 +17,7 @@ export default function Home() {
           <div className="inline-block rounded-full overflow-hidden border-4 border-white/50 w-32 h-32 mb-6 relative">
             <Image 
               src={getAssetPath('/images/headshot-portfolio.jpeg')}
-              alt="Alex Labuda - Senior Data Scientist"
+              alt="Alex Labuda"
               fill
               style={{ objectFit: "cover" }}
               priority
@@ -37,13 +37,14 @@ export default function Home() {
             className="mt-0"
           >
             <meta itemProp="name" content="Alex Labuda" />
-            <meta itemProp="jobTitle" content="Senior Data Scientist" />
+            <meta itemProp="jobTitle" content="Data Scientist, Marketing Science" />
             <meta itemProp="url" content="https://www.alex-labuda.com" />
+            <p className="mt-4 text-xl font-semibold text-gray-900">Data Scientist, Marketing Science</p>
             <p 
-              className="mt-4 text-xl text-gray-700 max-w-2xl mx-auto"
+              className="mt-2 text-xl text-gray-700 max-w-2xl mx-auto"
               itemProp="description"
             >
-              Senior Data Scientist specializing in machine learning, predictive modeling, and MLOps.
+              I measure what healthcare marketing achieves, using Bayesian marketing mix modeling, incrementality testing and causal inference.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -426,7 +427,7 @@ export default function Home() {
             </p>
             <div itemProp="offeredBy" itemScope itemType="https://schema.org/Person">
               <meta itemProp="name" content="Alex Labuda" />
-              <meta itemProp="jobTitle" content="Senior Data Scientist" />
+              <meta itemProp="jobTitle" content="Data Scientist, Marketing Science" />
             </div>
           </div>
           <AnimatedButton 

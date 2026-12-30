@@ -3,7 +3,7 @@ import React from 'react';
 
 export const metadata: Metadata = {
   title: 'Contact | Alex Labuda',
-  description: 'Get in touch with Alex Labuda, Senior Data Scientist',
+  description: 'Get in touch with Alex Labuda, Data Scientist, Marketing Science',
 };
 
 export default function ContactLayout({

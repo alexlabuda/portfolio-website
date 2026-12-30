@@ -28,7 +28,7 @@ export default function ClientLayout({
             <div className="md:flex md:justify-between">
               <div className="mb-8 md:mb-0">
                 <h2 className="text-lg font-semibold mb-2 text-white">Alex Labuda</h2>
-                <p className="text-primary-100">Senior Data Scientist | ML Engineer | Tableau Developer</p>
+                <p className="text-primary-100">Data Scientist, Marketing Science</p>
               </div>
               <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
                 <div>
