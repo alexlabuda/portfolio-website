@@ -17,10 +17,6 @@ const expertise = [
     description:
       'Predictive models, customer segmentation and forecasting, deployed on Google Cloud with automated training and monitoring.',
   },
-  {
-    title: 'Data visualization',
-    description: 'Interactive dashboards and reports in Tableau, Shiny and Quarto.',
-  },
 ];
 
 export default function Home() {
@@ -87,12 +83,6 @@ export default function Home() {
         <div className="mt-8">
           <ProjectList projects={projects.slice(1)} headingLevel={3} />
         </div>
-        <p className="mt-8">
-          I also publish interactive work in Tableau.{' '}
-          <Link href="/visualizations" className="text-link">
-            See the dashboards
-          </Link>
-        </p>
       </section>
 
       <section aria-labelledby="expertise-heading" className="border-t border-rule">
@@ -100,7 +90,7 @@ export default function Home() {
           <h2 id="expertise-heading" className="text-heading">
             What I do
           </h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-3 md:gap-12">
+          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-12">
             {expertise.map(({ title, description }) => (
               <div key={title}>
                 <h3 className="text-subheading">{title}</h3>

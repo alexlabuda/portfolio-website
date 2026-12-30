@@ -47,6 +47,13 @@ const pages = fs
   .sort();
 
 const html = new Map(pages.map((page) => [page, fs.readFileSync(path.join(out, page, 'index.html'), 'utf8')]));
+
+// Removed pages whose old address forwards somewhere else (public/<old address>/index.html).
+const forwards = new Map();
+for (const [page, source] of html) {
+  const target = source.match(/<meta http-equiv="refresh" content="0; url=([^"]*)"/)?.[1];
+  if (target) forwards.set(page, target);
+}
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
 
 function exists(urlPath) {
@@ -68,6 +75,13 @@ if (!sitemap) failures.push('sitemap-0.xml was not generated');
 
 for (const [page, source] of html) {
   const canonical = source.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  if (forwards.has(page)) {
+    const target = forwards.get(page);
+    if (!html.has(target) || forwards.has(target)) failures.push(`${page} forwards to ${target}, which is not a page`);
+    if (canonical !== site + target) failures.push(`${page} forwards to ${target}, but its canonical URL is ${canonical ?? 'missing'}`);
+    if (sitemap.includes(`<loc>${site}${page}</loc>`)) failures.push(`${page} only forwards, but is in the sitemap`);
+    continue;
+  }
   if (canonical !== site + page) failures.push(`${page} canonical URL is ${canonical ?? 'missing'}`);
   if (sitemap && !sitemap.includes(`<loc>${site}${page}</loc>`)) failures.push(`${page} is missing from the sitemap`);
 
@@ -106,7 +120,7 @@ for (const [page, source] of html) {
 
   if (/<img\b(?![^>]*\salt=)[^>]*>/.test(markup)) failures.push(`${page} has an image without alt text`);
 }
-console.log(`> checked ${pages.length} pages`);
+console.log(`> checked ${pages.length - forwards.size} pages and ${forwards.size} forwarding page(s)`);
 
 async function takeScreenshots() {
   let chromium;
@@ -119,7 +133,7 @@ async function takeScreenshots() {
 
   const unknown = (onlyPages ?? []).filter((page) => !html.has(page));
   if (unknown.length) failures.push(`--pages: no such page ${unknown.join(', ')} (use the form /about/)`);
-  const targets = onlyPages ? onlyPages.filter((page) => html.has(page)) : pages;
+  const targets = onlyPages ? onlyPages.filter((page) => html.has(page)) : pages.filter((page) => !forwards.has(page));
 
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2' };
   const server = createServer((request, response) => {

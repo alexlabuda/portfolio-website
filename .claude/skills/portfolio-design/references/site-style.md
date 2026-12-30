@@ -46,7 +46,6 @@ figures, Source Sans 3 (`font-sans`, the default) for everything else. Don't add
   `text-link` for the rest
 - `ProjectList`: project rows. Titles and summaries live in `src/app/utils/projects.ts`,
   which the homepage and `/projects` share
-- `DashboardList`: Tableau previews
 - `MediaMixResults`: percent-change bar chart, used on the homepage and in the media mix
   modeling case study
 - `case-study/CaseStudyLayout`: every case study. Builds the contents list from its sections
