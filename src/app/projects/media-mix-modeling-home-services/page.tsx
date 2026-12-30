@@ -4,24 +4,17 @@ import { CarryoverChart, SaturationChart } from '@/app/components/case-study/Con
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
 import { MediaMixResults } from '@/app/components/MediaMixResults';
+import { shareCaseStudy } from '@/app/utils/share';
 
 export const metadata: Metadata = {
   title: 'Media Mix Modeling for Home Services Marketing | Alex Labuda',
-  description: 'Case study: Using Meta\'s Robyn and R to maximize marketing ROI for a $300M home services client, resulting in 44% YoY lead growth in optimized markets.',
+  description:
+    'I measured which advertising was bringing in leads. Markets that adopted the recommendations grew leads 44% year over year, while the others stayed flat or declined.',
   keywords: 'Media Mix Modeling, Robyn, Marketing Analytics, Time Series Forecasting, ROI Optimization, R, Meta Robyn, Home Services, Data Science',
-  openGraph: {
-    title: 'Media Mix Modeling for Home Services Marketing | Alex Labuda',
-    description: 'Case study: Using Meta\'s Robyn and custom data pipelines to maximize marketing ROI for a home services client, resulting in 44% YoY lead growth.',
-    url: 'https://www.alex-labuda.com/projects/media-mix-modeling-home-services',
-    images: [
-      {
-        url: 'https://www.alex-labuda.com/images/MixMediaModeling.png',
-        width: 1200,
-        height: 630,
-        alt: 'Media Mix Modeling process diagram',
-      },
-    ],
-  },
+  openGraph: shareCaseStudy('/projects/media-mix-modeling-home-services', {
+    file: 'media-mix',
+    alt: 'Media mix modeling for a home services company. Leads rose 44% in markets that adopted the plan, with digital ad spend up 21% and TV ad spend down 28%.',
+  }),
 };
 
 const sections = [

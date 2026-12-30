@@ -3,6 +3,7 @@ import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
 import { Steps } from '@/app/components/case-study/Steps';
+import { shareCaseStudy } from '@/app/utils/share';
 
 const description =
   'Case study on building customer segmentation with K-Means clustering and feature engineering for a sports streaming platform.';
@@ -10,20 +11,10 @@ const description =
 export const metadata: Metadata = {
   title: 'Customer Segmentation with K-Means | Alex Labuda',
   description,
-  openGraph: {
-    title: 'Customer Segmentation with K-Means | Alex Labuda',
-    description,
-    url: 'https://www.alex-labuda.com/projects/unsupervised-learning-sports-streaming',
-    images: [
-      {
-        url: 'https://www.alex-labuda.com/images/customer-segmentation.png',
-        width: 1200,
-        height: 601,
-        alt: 'Illustration of K-means clustering sorting viewers into groups',
-      },
-    ],
-    type: 'article',
-  },
+  openGraph: shareCaseStudy('/projects/unsupervised-learning-sports-streaming', {
+    file: 'segmentation',
+    alt: 'Segmenting viewers of a sports streaming service into five groups: Super, High, Moderate, Low and Dormant.',
+  }),
 };
 
 const sections = [

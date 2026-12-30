@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AnimatedButton } from '@/app/components/AnimatedButton';
 import { DashboardList } from '@/app/components/DashboardList';
+import { shareDetails } from '@/app/utils/share';
 
 const description =
   'Interactive Tableau dashboards by Alex Labuda, including the 1854 cholera outbreak and COVID-19 mobility.';
@@ -8,19 +9,7 @@ const description =
 export const metadata: Metadata = {
   title: 'Visualizations | Alex Labuda',
   description,
-  openGraph: {
-    title: 'Visualizations | Alex Labuda',
-    description,
-    url: 'https://www.alex-labuda.com/visualizations',
-    images: [
-      {
-        url: 'https://www.alex-labuda.com/images/tableau_covid.png',
-        width: 1168,
-        height: 826,
-        alt: 'COVID-19 mobility dashboard by Alex Labuda',
-      },
-    ],
-  },
+  openGraph: shareDetails({ title: 'Visualizations | Alex Labuda', description, path: '/visualizations' }),
 };
 
 export default function VisualizationsPage() {

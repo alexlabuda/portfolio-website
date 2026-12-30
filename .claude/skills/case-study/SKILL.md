@@ -42,7 +42,11 @@ Start from `src/app/projects/media-mix-modeling-home-services/page.tsx` and use 
 `portfolio-design` skill for layout.
 
 - [ ] Page at `src/app/projects/<short-descriptive-name>/page.tsx`
-- [ ] `metadata` with its own title, description and full `openGraph`, including `url`
+- [ ] `metadata` with its own title and description, and `openGraph: shareCaseStudy(...)` from
+      `src/app/utils/share.ts`
+- [ ] Share card, the image apps show with a link: add it to `scripts/share-cards.mjs` in this
+      skill, then build, run the script and build again. Do this too when a page's title,
+      results or steps change. Look at the image before calling it done
 - [ ] Built with `CaseStudyLayout`, with sections in this order: Result, Problem, Approach,
       Key decisions
 - [ ] One real visual, readable on a phone, using `getAssetPath`, with alt text that states

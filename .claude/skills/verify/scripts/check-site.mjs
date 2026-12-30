@@ -54,6 +54,14 @@ function exists(urlPath) {
   return fs.existsSync(file) && (fs.statSync(file).isFile() || fs.existsSync(path.join(file, 'index.html')));
 }
 
+/** Pixel size of a PNG in out/, or null if it isn't one. */
+function pngSize(urlPath) {
+  const file = path.join(out, decodeURIComponent(urlPath));
+  if (!file.endsWith('.png') || !fs.existsSync(file)) return null;
+  const header = fs.readFileSync(file).subarray(0, 24);
+  return `${header.readUInt32BE(16)}x${header.readUInt32BE(20)}`;
+}
+
 const sitemapFile = path.join(out, 'sitemap-0.xml');
 const sitemap = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '';
 if (!sitemap) failures.push('sitemap-0.xml was not generated');
@@ -77,6 +85,18 @@ for (const [page, source] of html) {
       failures.push(`${page} points to ${url.pathname}${url.hash}, but no element has that id`);
     }
   }
+
+  const meta = (name) => decode(markup.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1] ?? '');
+  const shareImage = meta('og:image');
+  if (!shareImage) {
+    failures.push(`${page} has no share image`);
+  } else {
+    const declared = `${meta('og:image:width')}x${meta('og:image:height')}`;
+    const actual = pngSize(new URL(shareImage, site).pathname);
+    if (actual !== declared) failures.push(`${page} share image is ${actual ?? 'not a PNG'}, but the page says ${declared}`);
+    if (meta('twitter:image') !== shareImage) failures.push(`${page} has a different share image for X`);
+  }
+  if (meta('og:url').replace(/\/$/, '') !== (site + page).replace(/\/$/, '')) failures.push(`${page} share link is ${meta('og:url') || 'missing'}`);
 
   if (page.startsWith('/projects/')) {
     const text = markup.replace(/<[^>]*>/g, ' ');
