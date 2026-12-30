@@ -40,7 +40,13 @@ const css = `
   .label { font-size: 28px; line-height: 1.2; color: var(--color-muted); }
   .value { font-size: 58px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
   .track { position: relative; height: 28px; margin-top: 8px; }
-  .fill { position: absolute; top: 0; bottom: 0; }
+  .fill { position: absolute; top: 0; bottom: 0; background: var(--color-accent-500); }
+  .spend .label, .spend .value { display: inline-block; }
+  .spend .value { font-size: 40px; float: right; margin-top: -8px; }
+  .leads { padding-top: 16px; }
+  .leads .value { font-size: 88px; line-height: 1; margin-top: 6px; text-align: right; color: var(--color-primary-600); }
+  .leads .track { height: 64px; margin-top: 16px; }
+  .leads .fill { background: var(--color-primary-600); }
   .zero { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--color-ink); }
   .photo { position: absolute; right: 0; top: 0; width: 500px; height: 616px; object-fit: cover; }
 `;
@@ -72,28 +78,30 @@ function draw({ figure, css }) {
   }
 
   if (figure === 'bars') {
-    const rows = [...need(document.querySelector('#result dl, dl:has(.bg-accent-500)'), 'the results chart').children];
-    const data = rows.map((row) => {
+    // The results chart holds two lists: ad spend changes, then leads.
+    const [spend, leads] = need([...document.querySelectorAll('figure:first-of-type dl')], 'the results chart');
+    const read = (row, kind) => {
       const value = text(row.querySelector('dd'));
-      return { label: text(row.querySelector('dt')), value, change: Number(value.replace('\u2212', '-').replace(/[+%]/g, '')) };
-    });
+      return { kind, label: text(row.querySelector('dt')), value, change: Number(value.replace('\u2212', '-').replace(/[+%]/g, '')) };
+    };
+    const data = [...[...spend.children].map((row) => read(row, 'spend')), read(leads.children[0], 'leads')];
     if (data.length !== 3 || data.some((item) => !Number.isFinite(item.change))) throw new Error('unexpected results chart');
+    data.forEach((item) => { item.label = item.kind === 'spend' ? `${item.label} ad spend` : 'Leads where the plan was adopted'; });
     const low = Math.max(0, ...data.map((item) => -item.change));
     const range = low + Math.max(0, ...data.map((item) => item.change));
     const percent = (n) => `${(n / range) * 100}%`;
-    right = el('div', 'bars', ...data.map(({ label, value, change }) => {
+    right = el('div', 'bars', ...data.map(({ kind, label, value, change }) => {
       const fill = el('div', 'fill');
       fill.style.left = percent(low + Math.min(0, change));
       fill.style.width = percent(Math.abs(change));
-      fill.style.background = change > 0 ? 'var(--color-primary-600)' : 'var(--color-accent-500)';
       const zero = el('div', 'zero');
       zero.style.left = percent(low);
-      return el('div', 'bar', el('div', 'label', label), el('div', 'value serif', value), el('div', 'track', fill, zero));
+      return el('div', `bar ${kind}`, el('div', 'label', label), el('div', 'value serif', value), el('div', 'track', fill, zero));
     }));
   }
 
   if (figure === 'steps') {
-    const steps = need([...document.querySelectorAll('figure ol > li')], 'the pipeline steps');
+    const steps = need([...document.querySelectorAll('section[aria-labelledby="approach"] figure ol > li')], 'the pipeline steps');
     right = el('div', 'rows', ...steps.map((step, i) =>
       el('div', 'row', el('span', 'number serif', String(i + 1)), text(step.querySelector('p')))));
   }

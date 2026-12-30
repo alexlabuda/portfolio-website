@@ -27,12 +27,6 @@ const sections = [
           Markets that adopted the recommendations grew leads 44% year over year. Markets that
           didn&apos;t stayed flat or declined.
         </p>
-        <Figure
-          title="Leads rose where budget moved from TV to digital"
-          caption="TV was cut without a negative effect on performance."
-        >
-          <MediaMixResults />
-        </Figure>
         <p>
           The added digital spend went to stronger channels such as paid search, which showed a
           higher return than traditional media.
@@ -120,6 +114,7 @@ const sections = [
 export default function MediaMixModelingPage() {
   return (
     <CaseStudyLayout
+      href="/projects/media-mix-modeling-home-services"
       title="Media mix modeling for a home services company"
       summary="I measured which advertising was bringing in leads, and recommended moving budget from TV to digital."
       facts={[
@@ -128,6 +123,14 @@ export default function MediaMixModelingPage() {
         { label: 'Markets', value: 'Houston, Tulsa and Oklahoma City' },
         { label: 'Built with', value: 'R, Robyn, Prophet, dplyr and ggplot2' },
       ]}
+      lead={
+        <Figure
+          title="Leads rose where budget moved from TV to digital"
+          caption="TV was cut without a negative effect on performance."
+        >
+          <MediaMixResults />
+        </Figure>
+      }
       sections={sections}
     />
   );

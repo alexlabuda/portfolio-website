@@ -27,12 +27,6 @@ const sections = [
           that varied from person to person and location to location. Each call is tagged with
           product interest, purchase intent and appointment details.
         </p>
-        <Figure
-          title="A conversation becomes three labels marketing can use"
-          caption="Invented call and labels, not client data."
-        >
-          <CallExample />
-        </Figure>
         <p>
           That data feeds the client&apos;s customer data platform, where it was designed to improve
           three things. These are projections and targets, not measured results.
@@ -142,6 +136,7 @@ const sections = [
 export default function EventDrivenPipelinePage() {
   return (
     <CaseStudyLayout
+      href="/projects/event-driven-ml-pipeline"
       title="Classifying sales calls as they arrive"
       summary="I built a pipeline that reads call center transcripts with a large language model and turns them into data the marketing team can act on."
       facts={[
@@ -150,6 +145,14 @@ export default function EventDrivenPipelinePage() {
         { label: 'Platform', value: 'Google Cloud: Vertex AI, BigQuery, Pub/Sub, Cloud Functions' },
         { label: 'Built with', value: 'Python, Gemini, LangChain, Kubeflow, pandas' },
       ]}
+      lead={
+        <Figure
+          title="A conversation becomes three labels marketing can use"
+          caption="Invented call and labels, not client data."
+        >
+          <CallExample />
+        </Figure>
+      }
       sections={sections}
     />
   );

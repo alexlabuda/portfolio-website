@@ -19,6 +19,9 @@ const groups = [
   },
 ];
 
+/** The same rows without their groups, for the small drawing in project lists. */
+export const viewing = groups.flatMap(({ segments }) => segments);
+
 // Share of the space for one day, so dots never touch however narrow the chart is.
 const sizes = ['w-1 bg-muted opacity-50', 'w-[45%] bg-primary-600', 'w-[66%] bg-primary-600', 'w-[88%] bg-primary-600'];
 const columns = 'grid gap-x-10 gap-y-4 lg:grid-cols-[3fr_2fr]';

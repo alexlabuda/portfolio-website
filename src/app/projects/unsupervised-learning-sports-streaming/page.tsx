@@ -28,12 +28,6 @@ const sections = [
           The marketing team put the segments to work immediately for campaign targeting. Subscribers
           fall into five groups by how they watch: Super, High, Moderate, Low and Dormant.
         </p>
-        <Figure
-          title="Heavy viewers get offers, and dormant ones are left alone"
-          caption="Simulated viewing, not client data. Bigger dots mean more viewing that day. The real groups came from 19+ features, not just days watched, and are refreshed every week."
-        >
-          <ViewingPatterns />
-        </Figure>
       </>
     ),
   },
@@ -124,6 +118,7 @@ const sections = [
 export default function SportsStreamingSegmentationPage() {
   return (
     <CaseStudyLayout
+      href="/projects/unsupervised-learning-sports-streaming"
       title="Segmenting viewers of a sports streaming service"
       summary="I grouped subscribers by how they watch, so the marketing team could decide who to reward, who to nudge and who to leave alone."
       facts={[
@@ -132,6 +127,14 @@ export default function SportsStreamingSegmentationPage() {
         { label: 'Platform', value: 'Google Cloud: Vertex AI, BigQuery, Cloud Storage' },
         { label: 'Built with', value: 'Python, scikit-learn, pandas, Kubeflow' },
       ]}
+      lead={
+        <Figure
+          title="Heavy viewers get offers, and dormant ones are left alone"
+          caption="Simulated viewing, not client data. Bigger dots mean more viewing that day. The real groups came from 19+ features, not just days watched, and are refreshed every week."
+        >
+          <ViewingPatterns />
+        </Figure>
+      }
       sections={sections}
     />
   );

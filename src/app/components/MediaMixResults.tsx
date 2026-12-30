@@ -1,10 +1,10 @@
 // Published results from the media mix modeling case study. Keep in step with
 // src/app/projects/media-mix-modeling-home-services/page.tsx.
-const spend = [
+export const spend = [
   { label: 'TV', change: -28 },
   { label: 'Digital', change: 21 },
 ];
-const leads = { label: 'Adopted the plan', change: 44 };
+export const leads = { label: 'Adopted the plan', change: 44 };
 
 // Every bar shares one scale and one zero line, so their lengths can be compared.
 const changes = [...spend, leads].map(({ change }) => change);

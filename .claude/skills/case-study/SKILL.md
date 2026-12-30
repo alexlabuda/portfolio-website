@@ -49,10 +49,13 @@ Start from `src/app/projects/media-mix-modeling-home-services/page.tsx` and use 
       results or steps change. Look at the image before calling it done
 - [ ] Built with `CaseStudyLayout`, with sections in this order: Result, Problem, Approach,
       Key decisions
-- [ ] One real visual, readable on a phone, using `getAssetPath`, with alt text that states
-      what it shows, ideally under 300 KB
-- [ ] Entry in `src/app/utils/projects.ts`, which feeds `/projects` and the homepage. The
-      homepage features the first entry separately and lists the rest
+- [ ] One main figure, passed as `lead`, readable on a phone, with a title that states the
+      finding and a text equivalent. Published results or a real image are best. If neither can
+      be shared, draw a made-up example and caption it "simulated" or "invented", "not client
+      data". Images use `getAssetPath` and stay under about 300 KB
+- [ ] Entry in `src/app/utils/projects.ts`, which feeds `/projects`, the homepage and the link
+      to the next project. The homepage features the first entry separately and lists the rest
+- [ ] A drawing for that entry in `src/app/components/ProjectSketch.tsx`
 - [ ] Matching name, numbers and dates everywhere the project appears, including `/about`
 
 Renaming a published page's folder breaks existing links, and a static site can't redirect.
