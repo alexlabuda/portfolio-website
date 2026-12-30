@@ -54,8 +54,8 @@ nothing. Don't add more.
 ## Known weak spots
 Fix these when a task touches them, and mention them otherwise.
 
-- Skill percentage bars on `/about`
-- Blog page made entirely of "Coming Soon" cards with old dates and dead page links
+- Blog page is hidden in `src/app/_blog` until there are real posts. It is all "Coming Soon"
+  cards with old dates and dead page links, so rebuild it before bringing it back
 - Particle backgrounds ignore `prefers-reduced-motion`
 - Media mix modeling diagram is generic, and its labels are unreadable on phones
 - Purple and pink alternate across card grids without meaning anything

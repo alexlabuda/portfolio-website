@@ -1,3 +1,5 @@
+// Hidden: Next.js doesn't publish folders that start with "_". To bring the blog back,
+// rename this folder to "blog" and add it to navLinks in Header.tsx.
 import Link from 'next/link';
 import Image from 'next/image';
 import { getAssetPath } from '../utils/paths';

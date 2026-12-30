@@ -37,63 +37,52 @@ export default function ContactPage() {
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const statusRef = useRef<HTMLDivElement>(null);
 
-  const validateForm = (): boolean => {
+  // Returns the errors, in the order the fields appear on the page
+  const validateForm = (): FormErrors => {
     const errors: FormErrors = {};
-    let isValid = true;
 
     // First name validation
     if (!formData.first_name.trim()) {
       errors.first_name = { message: 'First name is required' };
-      isValid = false;
     } else if (formData.first_name.trim().length < 2) {
       errors.first_name = { message: 'First name must be at least 2 characters' };
-      isValid = false;
     }
 
     // Last name validation
     if (!formData.last_name.trim()) {
       errors.last_name = { message: 'Last name is required' };
-      isValid = false;
     } else if (formData.last_name.trim().length < 2) {
       errors.last_name = { message: 'Last name must be at least 2 characters' };
-      isValid = false;
     }
 
     // Email validation
     if (!formData.email.trim()) {
       errors.email = { message: 'Email is required' };
-      isValid = false;
     } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) {
       errors.email = { message: 'Invalid email address' };
-      isValid = false;
     }
 
     // Subject validation
     if (!formData.subject.trim()) {
       errors.subject = { message: 'Subject is required' };
-      isValid = false;
     } else if (formData.subject.trim().length < 3) {
       errors.subject = { message: 'Subject must be at least 3 characters' };
-      isValid = false;
     }
 
     // Message validation
     if (!formData.message.trim()) {
       errors.message = { message: 'Message is required' };
-      isValid = false;
     } else if (formData.message.trim().length < 10) {
       errors.message = { message: 'Message must be at least 10 characters' };
-      isValid = false;
     }
 
     // Terms validation
     if (!formData.terms) {
       errors.terms = { message: 'You must agree to the terms' };
-      isValid = false;
     }
 
     setFormErrors(errors);
-    return isValid;
+    return errors;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -190,15 +179,14 @@ export default function ContactPage() {
     e.preventDefault();
     
     // Validate all fields before submission
-    if (!validateForm()) {
-      // Focus the first field with an error
-      const firstErrorField = Object.keys(formErrors)[0] as keyof FormErrors;
-      const element = document.getElementById(firstErrorField === 'terms' ? 'terms' : `${firstErrorField}`);
-      if (element) {
-        element.focus();
-      }
+    const [firstErrorField] = Object.keys(validateForm());
+    if (firstErrorField) {
+      document.getElementById(firstErrorField)?.focus();
       return;
     }
+    
+    // Hidden field that only bots fill in. Formspree drops messages where it has a value.
+    const honeypot = new FormData(e.currentTarget).get('_gotcha');
     
     setIsSubmitting(true);
     setSubmitStatus('idle');
@@ -209,7 +197,7 @@ export default function ContactPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, _gotcha: honeypot }),
       });
 
       if (response.ok) {
@@ -526,7 +514,7 @@ export default function ContactPage() {
 
                     {/* Honeypot field to prevent spam */}
                     <div className="hidden" aria-hidden="true">
-                      <input type="text" name="_gotcha" tabIndex={-1} />
+                      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
                     </div>
                   </div>
 
