@@ -198,7 +198,8 @@ export default function VisualizationsPage() {
               href="https://public.tableau.com/app/profile/alexlabuda/vizzes" 
               text="Visit my Tableau Public Profile"
               icon={<FaChartBar className="w-5 h-5" />}
-              className="max-w-[300px] mx-auto !bg-accent-500 hover:!bg-accent-600"
+              variant="secondary"
+              className="max-w-[300px] mx-auto"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Alex Labuda's complete Tableau Public profile"

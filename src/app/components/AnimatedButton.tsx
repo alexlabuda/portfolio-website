@@ -7,6 +7,8 @@ interface AnimatedButtonProps {
   href: string;
   text: string;
   icon?: ReactNode;
+  /** Use 'primary' once per group of buttons, and 'secondary' for the rest. */
+  variant?: 'primary' | 'secondary';
   download?: string;
   className?: string;
   target?: '_blank' | '_self' | '_parent' | '_top';
@@ -17,6 +19,7 @@ export function AnimatedButton({
   href, 
   text, 
   icon, 
+  variant = 'primary',
   download, 
   className = '',
   target,
@@ -25,8 +28,13 @@ export function AnimatedButton({
   // Check if this is an external link (starts with http or mailto)
   const isExternalLink = href.startsWith('http') || href.startsWith('mailto');
   
+  const variantClasses =
+    variant === 'secondary'
+      ? 'border border-primary-600 bg-white text-primary-600 hover:bg-primary-50'
+      : 'bg-primary-600 text-white hover:bg-primary-700';
+
   // The button style classes
-  const buttonClasses = `group px-4 py-2 bg-primary-600 text-white rounded-md flex items-center transition-all duration-300 hover:bg-primary-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 w-full justify-center relative overflow-hidden ${className}`;
+  const buttonClasses = `group px-4 py-2 ${variantClasses} rounded-md flex items-center transition-all duration-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 w-full justify-center relative overflow-hidden ${className}`;
   
   // The inner content of the button
   const ButtonContent = () => (

@@ -250,18 +250,17 @@ export default function ProjectsPage() {
           </div>
           <div className="mt-8 text-center">
             <p className="text-gray-600 mb-4">Discover more of my data visualization work on Tableau Public</p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <div className="mx-auto grid max-w-xs gap-4 sm:max-w-xl sm:grid-cols-2">
               <AnimatedButton 
                 href="/visualizations" 
                 text="View Full Visualization Gallery"
                 icon={<FaChartBar className="w-5 h-5" />}
-                className="max-w-[300px] mx-auto"
               />
               <AnimatedButton 
                 href="https://public.tableau.com/app/profile/alexlabuda/vizzes" 
                 text="Visit Tableau Public Profile"
                 icon={<FaChartBar className="w-5 h-5" />}
-                className="max-w-[300px] mx-auto !bg-accent-600 !text-white hover:!bg-accent-700"
+                variant="secondary"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Alex Labuda's Tableau Public profile to see all data visualizations"
