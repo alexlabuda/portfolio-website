@@ -32,12 +32,12 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky border-b border-rule bg-white top-0 z-50">
+      <div className="page-width">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0 flex items-center">
-              <span className="text-xl font-black text-primary-600 dark:text-primary-300 tracking-normal">
+              <span className="font-serif text-xl font-semibold tracking-tight text-ink">
                 Alex Labuda
               </span>
             </Link>
@@ -50,10 +50,10 @@ export default function Header() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
+                  className={`inline-flex items-center px-1 pt-1 border-b-2 text-base transition-colors ${
                     isActive
-                      ? 'border-primary-500 text-gray-900 dark:text-white dark:border-primary-400'
-                      : 'border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-100'
+                      ? 'border-primary-600 font-semibold text-primary-600'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   {link.name}
@@ -67,7 +67,7 @@ export default function Header() {
               href="https://github.com/alexlabuda"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100 p-2"
+              className="hidden sm:block p-2 text-muted transition-colors hover:text-ink"
             >
               <span className="sr-only">GitHub</span>
               <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ export default function Header() {
               href="https://www.linkedin.com/in/alex-labuda"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100 p-2"
+              className="hidden sm:block p-2 text-muted transition-colors hover:text-ink"
             >
               <span className="sr-only">LinkedIn</span>
               <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -91,10 +91,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleMenu}
-                className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
+                className="inline-flex items-center justify-center p-2 rounded-md text-ink hover:bg-panel"
                 aria-expanded={isMenuOpen}
               >
-                <span className="sr-only">Open main menu</span>
+                <span className="sr-only">Main menu</span>
                 <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path 
                     strokeLinecap="round" 
@@ -111,7 +111,7 @@ export default function Header() {
       
       {/* Mobile menu, show/hide based on menu state */}
       <div className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden`}>
-        <div className="pt-2 pb-3 space-y-1 border-t border-gray-200 dark:border-gray-700">
+        <div className="pt-2 pb-3 space-y-1 border-t border-rule">
           {navLinks.map((link) => {
             const isActive = isLinkActive(link.href);
             return (
@@ -119,10 +119,10 @@ export default function Header() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
+                className={`block pl-3 pr-4 py-2 border-l-4 text-lg ${
                   isActive
-                    ? 'bg-primary-50 dark:bg-primary-900 border-primary-500 dark:border-primary-400 text-primary-700 dark:text-primary-300'
-                    : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200'
+                    ? 'border-primary-600 font-semibold text-primary-600'
+                    : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
                 {link.name}

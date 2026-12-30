@@ -33,20 +33,12 @@ export function AnimatedButton({
       ? 'border border-primary-600 bg-white text-primary-600 hover:bg-primary-50'
       : 'bg-primary-600 text-white hover:bg-primary-700';
 
-  // The button style classes
-  const buttonClasses = `group px-4 py-2 ${variantClasses} rounded-md flex items-center transition-all duration-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 w-full justify-center relative overflow-hidden ${className}`;
-  
-  // The inner content of the button
-  const ButtonContent = () => (
+  const buttonClasses = `inline-flex items-center justify-center rounded px-5 py-2.5 text-base font-semibold transition-colors ${variantClasses} ${className}`;
+
+  const content = (
     <>
-      <span className="absolute inset-0 w-full h-full bg-white/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></span>
-      {icon && (
-        <span className="mr-2 transition-transform group-hover:scale-110 duration-300">
-          {icon}
-        </span>
-      )}
-      <span className="text-sm font-medium relative z-10">{text}</span>
-      <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+      {icon && <span className="mr-2">{icon}</span>}
+      {text}
     </>
   );
   
@@ -60,7 +52,7 @@ export function AnimatedButton({
         target={target}
         rel={rel}
       >
-        <ButtonContent />
+        {content}
       </a>
     );
   }
@@ -73,7 +65,7 @@ export function AnimatedButton({
       target={target}
       rel={rel}
     >
-      <ButtonContent />
+      {content}
     </Link>
   );
 } 
