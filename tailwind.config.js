@@ -1,3 +1,5 @@
+const defaultTheme = require('tailwindcss/defaultTheme');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -8,7 +10,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'roboto': ['var(--font-roboto)'],
+        // Geist is loaded in src/app/layout.tsx
+        sans: ['var(--font-geist-sans)', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         // Core theme colors that can be used throughout the site

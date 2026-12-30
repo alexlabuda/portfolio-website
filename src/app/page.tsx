@@ -5,6 +5,7 @@ import ParticlesBackground from '@/app/components/ParticlesBackground';
 import { AnimatedButton } from '@/app/components/AnimatedButton';
 import { FaCode, FaEnvelope, FaChartBar } from 'react-icons/fa';
 import { TableauFeature } from '@/app/components/TableauFeature';
+import { MediaMixResults } from '@/app/components/MediaMixResults';
 
 export default function Home() {
   return (
@@ -160,6 +161,37 @@ export default function Home() {
             </p>
           </div>
 
+          {/* Featured project: leads the section because its results are measured */}
+          <Link
+            href="/projects/media-mix-modeling-home-services"
+            className="group mb-8 grid overflow-hidden rounded-lg border border-primary-200 bg-white transition-colors hover:border-primary-600 lg:grid-cols-2"
+            aria-labelledby="featured-project-title"
+            itemScope
+            itemType="https://schema.org/CreativeWork"
+          >
+            <div className="p-6 sm:p-10">
+              <h3
+                id="featured-project-title"
+                className="text-2xl font-bold text-gray-900 sm:text-3xl"
+                itemProp="name"
+              >
+                44% more leads where the plan was adopted
+              </h3>
+              <p className="mt-4 text-lg text-gray-600" itemProp="description">
+                For a home services company, I used media mix modeling to show which advertising was
+                bringing in leads. Markets that adopted the recommendations grew leads 44% year over year, while the others stayed flat
+                or declined.
+              </p>
+              <p className="mt-4 text-gray-600">Built with R, Meta&apos;s Robyn and Prophet.</p>
+              <span className="mt-6 inline-block font-medium text-primary-600 underline underline-offset-4 group-hover:text-primary-700">
+                Read the case study
+              </span>
+            </div>
+            <div className="flex flex-col justify-center bg-primary-50 p-6 sm:p-10">
+              <MediaMixResults />
+            </div>
+          </Link>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Project Card 1 */}
             <Link 
@@ -264,21 +296,18 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="text-center mt-12">
+          <div className="mx-auto mt-12 grid max-w-xs gap-4 sm:max-w-lg sm:grid-cols-2">
             <AnimatedButton 
               href="/projects"
-              text="View All Data Science Projects"
-              icon={<FaCode className="w-5 h-5" />}
-              className="max-w-[260px] mx-auto"
+              text="View all projects"
+              icon={<FaCode className="w-5 h-5" aria-hidden="true" />}
             />
-            <div className="mt-4">
-              <AnimatedButton 
-                href="/visualizations"
-                text="Explore Tableau Visualizations"
-                icon={<FaChartBar className="w-5 h-5" />}
-                className="max-w-[280px] mx-auto !bg-accent-500 hover:!bg-accent-600"
-              />
-            </div>
+            <AnimatedButton 
+              href="/visualizations"
+              text="See Tableau dashboards"
+              icon={<FaChartBar className="w-5 h-5" aria-hidden="true" />}
+              className="border border-primary-600 !bg-white !text-primary-600 hover:!bg-primary-50"
+            />
           </div>
         </div>
       </section>

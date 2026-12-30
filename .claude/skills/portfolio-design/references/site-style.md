@@ -26,9 +26,8 @@ The hero and closing section use the `bg-gradient-primary` class (pale purple to
 class stops the particles from drawing.
 
 ## Type
-- `layout.tsx` loads Geist, Geist Mono and Roboto, but only the header name uses one of them
-  (`font-roboto`). Everything else falls back to each visitor's system font, so the site
-  looks different on each device. Applying one chosen typeface is the cheapest big win.
+- Geist is the one typeface, loaded in `layout.tsx` and set as Tailwind's default `sans`.
+  Set hierarchy with size and weight rather than adding a second face.
 - Page titles are `text-3xl sm:text-4xl font-bold`; the homepage name goes up to `text-6xl`.
 - Case study text uses Tailwind Typography (`prose prose-lg`).
 
@@ -38,6 +37,8 @@ class stops the particles from drawing.
 
 ## Components to reuse (`src/app/components/`)
 - `AnimatedButton`: main call to action
+- `MediaMixResults`: small percent-change bar chart, used for the homepage's lead project.
+  Its figures must match the media mix modeling case study
 - `TableOfContents`, `ScrollToTop`, `GradientReadingProgressBar`: case study pages
 - `ParticlesBackground` (home) and `HexagonParticlesBackground` (case studies)
 - `MLWorkflowDiagram` and `MLPipelineFlow`, through their `...Wrapper` files: interactive
@@ -57,6 +58,6 @@ Fix these when a task touches them, and mention them otherwise.
 - Media mix modeling diagram is generic, and its labels are unreadable on phones
 - Purple and pink alternate across card grids without meaning anything
 - `TableOfContents` logs debug messages to visitors' browser consoles
-- White button text on `accent-500` (3.3:1) and `accent-600` (4.2:1) is below the 4.5:1 minimum
-- Homepage buttons near the project cards differ in width, and one wraps to two lines
+- White button text on `accent-500` (3.3:1) and `accent-600` (4.2:1) is below the 4.5:1
+  minimum. Fixed on the homepage; still on `/projects`, `/visualizations` and `/contact`
 - Several images are 600 KB to 2.2 MB, and a static export doesn't shrink them
