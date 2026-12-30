@@ -3,84 +3,72 @@
 @tailwind utilities;
 
 :root {
-  /* Base background and foreground colors */
-  --background: #ffffff;
-  --foreground: #171717;
-  
-  /* Primary color palette - Deep Purple */
-  --color-primary-50: #f5f3fa;
-  --color-primary-100: #e8def8; /* Pale Lavender */
-  --color-primary-200: #d0bcff; /* Mid-Lavender */
-  --color-primary-300: #b197fc;
-  --color-primary-400: #9775fa;
-  --color-primary-500: #7c5cfa;
-  --color-primary-600: #4e4076; /* Deep Purple - Primary */
-  --color-primary-700: #5840a6;
-  --color-primary-800: #2a2634;
-  --color-primary-900: #3a2c68;
-  --color-primary-950: #251a42;
-  
-  /* Accent color palette - Soft Pink */
-  --color-accent-50: #fef2f5;
-  --color-accent-100: #ffd8e4; /* Soft Pink */
-  --color-accent-200: #ffbdce;
-  --color-accent-300: #ff94b2;
-  --color-accent-400: #ff6993;
-  --color-accent-500: #ff4772;
-  --color-accent-600: #e92c54;
-  --color-accent-700: #cc1f45;
-  --color-accent-800: #a91b3a;
-  --color-accent-900: #8c1a33;
-  --color-accent-950: #4c0818;
-  
-  /* Gradients */
-  --gradient-bg: linear-gradient(to bottom right, #e3dffa, #ffd2cb); /* Background Gradient */
+  /* Page neutrals */
+  --color-ink: #241a1d; /* Text */
+  --color-muted: #625559; /* Secondary text */
+  --color-rule: #dcd3d5; /* Thin dividing lines */
+  --color-panel: #f5f2f2; /* Light background bands */
+
+  /* Primary - burgundy: links, the main action, the main data in a chart */
+  --color-primary-50: #f8f1f3;
+  --color-primary-100: #f0dfe4;
+  --color-primary-200: #dfbcc7;
+  --color-primary-300: #c98da0;
+  --color-primary-400: #b05f79;
+  --color-primary-500: #9a3b59;
+  --color-primary-600: #852142; /* Main burgundy */
+  --color-primary-700: #6b1834;
+  --color-primary-800: #521228;
+  --color-primary-900: #3b0d1d;
+  --color-primary-950: #250711;
+
+  /* Accent - slate: only the second color in a chart */
+  --color-accent-50: #f1f4f7;
+  --color-accent-100: #dfe6ec;
+  --color-accent-200: #c3ced9;
+  --color-accent-300: #9db0c1;
+  --color-accent-400: #7891a8;
+  --color-accent-500: #54718c; /* Main slate */
+  --color-accent-600: #466079;
+  --color-accent-700: #3a5065;
+  --color-accent-800: #2f4152;
+  --color-accent-900: #263442;
+  --color-accent-950: #18222c;
 }
 
 @layer base {
-  /* Redefine color variables for Tailwind */
-  :root {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
+  body {
+    @apply bg-white text-lg text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Leaves room for the sticky header when jumping to a section */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Button utility classes */
-  .btn-primary {
-    @apply px-6 py-3 rounded-md bg-primary-600 text-white font-medium transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  .page-width {
+    @apply mx-auto max-w-6xl px-5 sm:px-6 lg:px-8;
   }
-  
-  .btn-secondary {
-    @apply px-6 py-3 rounded-md bg-primary-100 text-primary-800 font-medium transition-colors hover:bg-primary-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
-  }
-  
-  .btn-outline {
-    @apply px-6 py-3 rounded-md bg-white text-gray-900 border border-gray-300 font-medium transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
-  }
-  
-  .btn-accent {
-    @apply px-6 py-3 rounded-md bg-accent-500 text-white font-medium transition-colors hover:bg-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
-  }
-  
-  /* Gradient backgrounds */
-  .bg-gradient-primary {
-    background: linear-gradient(to bottom right, var(--color-primary-600), var(--color-primary-500));
-  }
-  
-  /* Skill bar styling */
-  .skill-bar {
-    @apply h-2 bg-gray-200 rounded-full overflow-hidden;
-  }
-  
-  .skill-bar-fill {
-    @apply h-full bg-primary-600 rounded-full;
-  }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .text-link {
+    @apply font-semibold text-primary-600 underline decoration-1 underline-offset-4 transition-colors hover:text-primary-800 hover:decoration-2;
   }
 }

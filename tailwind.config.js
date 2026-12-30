@@ -10,11 +10,22 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Geist is loaded in src/app/layout.tsx
-        sans: ['var(--font-geist-sans)', ...defaultTheme.fontFamily.sans],
+        // Both fonts are loaded in src/app/layout.tsx
+        sans: ['var(--font-source-sans)', ...defaultTheme.fontFamily.sans],
+        serif: ['var(--font-source-serif)', ...defaultTheme.fontFamily.serif],
+      },
+      fontSize: {
+        display: ['clamp(2.75rem, 6vw, 4.5rem)', { lineHeight: '1.04', letterSpacing: '-0.022em', fontWeight: '600' }],
+        title: ['clamp(2.25rem, 4.6vw, 3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em', fontWeight: '600' }],
+        heading: ['clamp(1.75rem, 3vw, 2.25rem)', { lineHeight: '1.15', letterSpacing: '-0.015em', fontWeight: '600' }],
+        subheading: ['1.375rem', { lineHeight: '1.3', letterSpacing: '-0.005em', fontWeight: '600' }],
       },
       colors: {
-        // Core theme colors that can be used throughout the site
+        // Values live in src/app/globals.css
+        ink: 'var(--color-ink)',
+        muted: 'var(--color-muted)',
+        rule: 'var(--color-rule)',
+        panel: 'var(--color-panel)',
         primary: {
           50: 'var(--color-primary-50)',
           100: 'var(--color-primary-100)',

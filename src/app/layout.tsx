@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "./components/ClientLayout";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -44,15 +50,6 @@ export const metadata: Metadata = {
     // Relative, so each page resolves to its own URL rather than the homepage
     canonical: "./",
   },
-  icons: {
-    icon: '/favicon-hexagon.ico',
-    shortcut: '/favicon-hexagon.ico',
-    apple: '/favicon-hexagon.ico',
-    other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/favicon-hexagon.ico',
-    },
-  },
 };
 
 export default function RootLayout({
@@ -61,9 +58,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistSans.variable}>
+    <html lang="en" className={`${sourceSans.variable} ${sourceSerif.variable}`}>
       <head>
-        <link rel="icon" href="/favicon-hexagon.ico" type="image/x-icon" sizes="16x16" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
