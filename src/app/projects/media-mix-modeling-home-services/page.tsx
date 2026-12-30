@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         url: 'https://www.alex-labuda.com/images/MixMediaModeling.png',
         width: 1200,
         height: 630,
-        alt: 'Media Mix Modeling Dashboard for Home Services Marketing',
+        alt: 'Media Mix Modeling process diagram',
       },
     ],
   },
@@ -109,12 +109,19 @@ export default function MediaMixModelingPage() {
               
               {/* Project header image */}
               <div className="mt-6 mb-2">
-                <div className="rounded-lg overflow-hidden shadow-md bg-gradient-to-r from-slate-50 to-gray-100 p-6">
-                  <div className="text-center text-gray-600 italic">
-                    <p className="text-lg font-medium mb-2">Visualization coming soon</p>
-                    <p>A Media Mix Modeling dashboard showing marketing channel effectiveness across different media channels.</p>
-                  </div>
-                </div>
+                <figure className="rounded-lg overflow-hidden shadow-md bg-white p-4">
+                  <Image
+                    src={getAssetPath('/images/MixMediaModeling.png')}
+                    alt="Media mix modeling diagram: marketing actions, market conditions and competitive activities feed attribution, optimization and allocation, which drive consumer response and business outcomes"
+                    width={1400}
+                    height={547}
+                    className="w-full h-auto"
+                    priority
+                  />
+                  <figcaption className="mt-3 text-center text-sm text-gray-600 italic">
+                    How media mix modeling connects marketing inputs to business outcomes
+                  </figcaption>
+                </figure>
               </div>
             </div>
 

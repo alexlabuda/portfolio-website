@@ -145,10 +145,14 @@ export default function ProjectsPage() {
             itemType="https://schema.org/SoftwareApplication"
           >
             <div className="lg:w-1/2">
-              <div className="rounded-lg overflow-hidden h-64 relative flex items-center justify-center">
-                <div className="text-gray-500 text-center p-4">
-                  Media Mix Modeling Visualization Placeholder
-                </div>
+              <div className="rounded-lg overflow-hidden h-64 relative">
+                <Image
+                  src={getAssetPath('/images/MixMediaModeling.png')}
+                  alt="Media mix modeling diagram: marketing actions, market conditions and competitive activities feed attribution, optimization and allocation, which drive consumer response and business outcomes"
+                  fill
+                  style={{ objectFit: "contain" }}
+                  itemProp="image"
+                />
               </div>
             </div>
             <div className="mt-6 lg:mt-0 lg:w-1/2">

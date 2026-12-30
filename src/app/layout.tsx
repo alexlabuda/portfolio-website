@@ -21,6 +21,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.alex-labuda.com"),
   title: "Alex Labuda | Senior Data Scientist & ML Engineer",
   description: "Senior Data Scientist specializing in machine learning, predictive modeling, MLOps, and advanced analytics with expertise in Python, R, and Google Cloud Platform.",
   keywords: "Data Scientist, Machine Learning Engineer, MLOps, Python, R, Tableau, Google Cloud Platform, Vertex AI, Predictive Modeling, Time Series Forecasting",
@@ -52,7 +53,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.alex-labuda.com",
+    // Relative, so each page resolves to its own URL rather than the homepage
+    canonical: "./",
   },
   icons: {
     icon: '/favicon-hexagon.ico',

@@ -14,5 +14,7 @@ module.exports = {
     ],
   },
   exclude: [],
-  outDir: './public',
+  // Write into the static export: public/ is copied before this runs, so
+  // writing there would deploy the previous build's sitemap
+  outDir: './out',
 } 
