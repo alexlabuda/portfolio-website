@@ -7,7 +7,7 @@ import { AnimatedButton } from '@/app/components/AnimatedButton';
 
 export const metadata = {
   title: 'About Me | Alex Labuda',
-  description: 'Learn more about Alex Labuda, Senior Data Scientist with expertise in ML, predictive modeling, and MLOps',
+  description: 'About Alex Labuda, Data Scientist, Marketing Science, at Butler/Till: work experience, skills, education and resume',
 };
 
 export default function AboutPage() {
@@ -223,14 +223,15 @@ export default function AboutPage() {
             
             <div className="prose prose-lg max-w-none text-gray-600">
               <p>
-                I'm a Senior Data Scientist with 3+ years of experience building end-to-end machine learning solutions. 
-                My expertise spans predictive modeling, unsupervised learning, time-series forecasting, and MLOps 
-                implementation.
+                I'm a data scientist on the marketing science side of Butler/Till, an agency, where I measure 
+                healthcare marketing. I use Bayesian marketing mix modeling, incrementality testing and causal inference 
+                to connect media spend to patient and prescriber outcomes. I have 10+ years of quantitative modeling 
+                experience, starting with options trading.
               </p>
               <p>
-                Currently, I develop and deploy ML solutions for enterprise clients, focusing on 
-                creating event-driven pipelines that deliver real-time insights from complex data. I'm passionate 
-                about translating business problems into data science solutions that drive measurable results.
+                I also built the team's marketing mix modeling pipeline and project process. Before that, I spent 
+                three years at Zion &amp; Zion building attribution, segmentation and forecasting models, and deploying 
+                machine learning pipelines on Google Cloud.
               </p>
               <p>
                 When I'm not building models or wrangling data, I enjoy mentoring junior data scientists 
@@ -258,32 +259,36 @@ export default function AboutPage() {
                     </div>
                     <div className="sm:ml-4 flex-1">
                       <div className="flex flex-wrap items-center justify-between mb-2">
-                        <h3 className="text-xl font-bold text-gray-900">Senior Data Scientist</h3>
+                        <h3 className="text-xl font-bold text-gray-900">Data Scientist II, Marketing Science</h3>
                         <span className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm font-medium flex items-center mt-1 sm:mt-0">
                           <FaCalendarAlt className="mr-1.5" />
-                          Dec 2024 - Apr 2025
+                          May 2025 - Present
                         </span>
                       </div>
                       <p className="text-primary-700 font-medium mb-3 flex items-center">
                         <FaTrophy className="text-primary-500 mr-2" />
-                        Zion & Zion
+                        Butler/Till
                       </p>
                       <ul className="text-gray-600 space-y-3">
                         <li className="flex">
                           <span className="text-primary-500 mr-2 mt-1">•</span>
-                          <span>Created event-driven pipelines, classifying thousands of call transcripts each day for a national closet remodeling brand using Vertex AI and LLMs.</span>
+                          <span>Lead Bayesian marketing mix modeling in PyMC for client brands, measuring 10+ channels, from linear TV and streaming to point of care and field rep calls, against patient and prescriber outcomes.</span>
                         </li>
                         <li className="flex">
                           <span className="text-primary-500 mr-2 mt-1">•</span>
-                          <span>Developed an advanced unsupervised learning pipeline for a multi-billion-dollar sports streaming brand to power CDPs, marketing campaigns, and personalization strategies, from feature engineering to continuous training and deployment.</span>
+                          <span>Led a 6-month rebuild of the agency&apos;s modeling workflow into modular Python pipelines on Snowflake and MLflow. The team has since built 18+ models on it, 6 of them led by me.</span>
                         </li>
                         <li className="flex">
                           <span className="text-primary-500 mr-2 mt-1">•</span>
-                          <span>Mentored junior team members in Python, R, Google Cloud, machine learning operations and cloud-based deployment strategies.</span>
+                          <span>Created the agency&apos;s Halo MMM service, which uses causal discovery to measure how channels affect one another.</span>
                         </li>
                         <li className="flex">
                           <span className="text-primary-500 mr-2 mt-1">•</span>
-                          <span>Led internal coding workshops to build team data analytics capabilities and foster a culture of learning.</span>
+                          <span>Calibrate model results with matched-market lift studies, and set priors from real-world limits so budget recommendations stay realistic.</span>
+                        </li>
+                        <li className="flex">
+                          <span className="text-primary-500 mr-2 mt-1">•</span>
+                          <span>Own measurement methodology for the team, present results to clients, and mentor data scientists.</span>
                         </li>
                       </ul>
                     </div>
@@ -291,6 +296,48 @@ export default function AboutPage() {
                 </div>
 
                 {/* Experience 2 */}
+                <div className="group bg-white p-5 rounded-lg border-l-4 border-accent-500 shadow-lg transform transition duration-300 hover:scale-[1.02]">
+                  <div className="flex items-start">
+                    <div className="flex-shrink-0 mt-1 hidden sm:block">
+                      <span className="inline-block w-12 h-12 rounded-full bg-accent-50 flex items-center justify-center">
+                        <FaChartLine className="text-accent-600 text-xl" />
+                      </span>
+                    </div>
+                    <div className="sm:ml-4 flex-1">
+                      <div className="flex flex-wrap items-center justify-between mb-2">
+                        <h3 className="text-xl font-bold text-gray-900">Senior Data Scientist</h3>
+                        <span className="px-3 py-1 bg-accent-50 text-accent-700 rounded-full text-sm font-medium flex items-center mt-1 sm:mt-0">
+                          <FaCalendarAlt className="mr-1.5" />
+                          Dec 2024 - Mar 2025
+                        </span>
+                      </div>
+                      <p className="text-accent-700 font-medium mb-3 flex items-center">
+                        <FaTrophy className="text-accent-500 mr-2" />
+                        Zion & Zion
+                      </p>
+                      <ul className="text-gray-600 space-y-3">
+                        <li className="flex">
+                          <span className="text-accent-500 mr-2 mt-1">•</span>
+                          <span>Created event-driven pipelines, classifying thousands of call transcripts each day for a national closet remodeling brand using Vertex AI and LLMs.</span>
+                        </li>
+                        <li className="flex">
+                          <span className="text-accent-500 mr-2 mt-1">•</span>
+                          <span>Developed an advanced unsupervised learning pipeline for a multi-billion-dollar sports streaming brand to power CDPs, marketing campaigns, and personalization strategies, from feature engineering to continuous training and deployment.</span>
+                        </li>
+                        <li className="flex">
+                          <span className="text-accent-500 mr-2 mt-1">•</span>
+                          <span>Mentored junior team members in Python, R, Google Cloud, machine learning operations and cloud-based deployment strategies.</span>
+                        </li>
+                        <li className="flex">
+                          <span className="text-accent-500 mr-2 mt-1">•</span>
+                          <span>Led internal coding workshops to build team data analytics capabilities and foster a culture of learning.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Experience 3 */}
                 <div className="group bg-white p-5 rounded-lg border-l-4 border-accent-500 shadow-lg transform transition duration-300 hover:scale-[1.02]">
                   <div className="flex items-start">
                     <div className="flex-shrink-0 mt-1 hidden sm:block">
@@ -338,6 +385,18 @@ export default function AboutPage() {
                       </ul>
                     </div>
                   </div>
+                </div>
+
+                {/* Earlier experience */}
+                <div className="sm:px-5">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Earlier experience</h3>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h4 className="font-semibold text-gray-900">Derivatives Trader, self-employed</h4>
+                    <p className="text-sm text-gray-600">Jan 2015 - Oct 2020</p>
+                  </div>
+                  <p className="mt-1 text-gray-600">
+                    Designed and backtested quantitative options strategies, modeling pricing, volatility and Greeks to guide trades.
+                  </p>
                 </div>
               </div>
             </div>

@@ -17,7 +17,7 @@ export default function Home() {
           <div className="inline-block rounded-full overflow-hidden border-4 border-white/50 w-32 h-32 mb-6 relative">
             <Image 
               src={getAssetPath('/images/headshot-portfolio.jpeg')}
-              alt="Alex Labuda - Senior Data Scientist"
+              alt="Alex Labuda"
               fill
               style={{ objectFit: "cover" }}
               priority
@@ -37,13 +37,14 @@ export default function Home() {
             className="mt-0"
           >
             <meta itemProp="name" content="Alex Labuda" />
-            <meta itemProp="jobTitle" content="Senior Data Scientist" />
+            <meta itemProp="jobTitle" content="Data Scientist, Marketing Science" />
             <meta itemProp="url" content="https://www.alex-labuda.com" />
+            <p className="mt-4 text-xl font-semibold text-gray-900">Data Scientist, Marketing Science</p>
             <p 
-              className="mt-4 text-xl text-gray-700 max-w-2xl mx-auto"
+              className="mt-2 text-xl text-gray-700 max-w-2xl mx-auto"
               itemProp="description"
             >
-              Senior Data Scientist specializing in machine learning, predictive modeling, and MLOps.
+              I measure what healthcare marketing achieves, using Bayesian marketing mix modeling, incrementality testing and causal inference.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -74,7 +75,7 @@ export default function Home() {
               Areas of Expertise
             </h2>
             <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-              I build end-to-end machine learning solutions that drive measurable business results.
+              I measure what marketing achieves, and build the models and pipelines behind the answers.
             </p>
           </div>
 
@@ -96,10 +97,10 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2" itemProp="name">Machine Learning</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-2" itemProp="name">Marketing Measurement</h3>
               <p className="text-gray-600" itemProp="description">
-                Developing and deploying predictive models, unsupervised learning solutions, time-series forecasting, and 
-                recommendation systems using modern data science frameworks and programming languages.
+                Bayesian marketing mix modeling, incrementality tests and causal inference that show
+                which channels work and where to spend next.
               </p>
             </div>
 
@@ -116,10 +117,10 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2" itemProp="name">MLOps</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-2" itemProp="name">Machine Learning and MLOps</h3>
               <p className="text-gray-600" itemProp="description">
-                Building robust end-to-end ML pipelines with automated testing, deployment, and monitoring 
-                using Google Cloud Platform and Vertex AI.
+                Predictive models, customer segmentation and forecasting, deployed on Google Cloud
+                with automated training and monitoring.
               </p>
             </div>
 
@@ -396,7 +397,7 @@ export default function Home() {
             >
               <meta itemProp="position" content="8" />
               <h3 className="font-bold text-gray-900" itemProp="name">Media Mix Modeling</h3>
-              <p className="text-sm text-gray-600" itemProp="description">Robyn, Bayesian, Multi-Touch Attribution</p>
+              <p className="text-sm text-gray-600" itemProp="description">PyMC, Robyn, multi-touch attribution</p>
             </div>
           </div>
         </div>
@@ -409,29 +410,14 @@ export default function Home() {
             id="cta-heading" 
             className="text-3xl font-bold text-gray-900 mb-6"
           >
-            Ready to Work Together?
+            Get in touch
           </h2>
-          <div 
-            itemScope 
-            itemType="https://schema.org/Offer"
-          >
-            <meta itemProp="name" content="Data Science Consulting" />
-            <meta itemProp="availability" content="https://schema.org/InStock" />
-            <p 
-              className="text-xl text-gray-700 max-w-2xl mx-auto mb-8"
-              itemProp="description"
-            >
-              I'm currently available for new opportunities and collaborations
-              in data science and machine learning.
-            </p>
-            <div itemProp="offeredBy" itemScope itemType="https://schema.org/Person">
-              <meta itemProp="name" content="Alex Labuda" />
-              <meta itemProp="jobTitle" content="Senior Data Scientist" />
-            </div>
-          </div>
+          <p className="text-xl text-gray-700 max-w-2xl mx-auto mb-8">
+            Questions about marketing measurement, or want to compare notes? I&apos;d like to hear from you.
+          </p>
           <AnimatedButton 
             href="/contact"
-            text="Get in Touch"
+            text="Send a message"
             icon={<FaEnvelope className="w-5 h-5" />}
             className="max-w-[200px] mx-auto !bg-white !text-primary-600 hover:!bg-gray-100"
           />

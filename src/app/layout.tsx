@@ -10,13 +10,13 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.alex-labuda.com"),
-  title: "Alex Labuda | Senior Data Scientist & ML Engineer",
-  description: "Senior Data Scientist specializing in machine learning, predictive modeling, MLOps, and advanced analytics with expertise in Python, R, and Google Cloud Platform.",
-  keywords: "Data Scientist, Machine Learning Engineer, MLOps, Python, R, Tableau, Google Cloud Platform, Vertex AI, Predictive Modeling, Time Series Forecasting",
+  title: "Alex Labuda | Data Scientist, Marketing Science",
+  description: "Data Scientist, Marketing Science, at Butler/Till. Bayesian marketing mix modeling, incrementality testing and causal inference for healthcare marketing.",
+  keywords: "Data Scientist, Marketing Science, Marketing Mix Modeling, Incrementality Testing, Causal Inference, Machine Learning, MLOps, Python, R, Tableau, Google Cloud Platform, Vertex AI, Predictive Modeling, Time Series Forecasting",
   authors: [{ name: "Alex Labuda" }],
   openGraph: {
-    title: "Alex Labuda | Senior Data Scientist & ML Engineer",
-    description: "Senior Data Scientist with expertise in end-to-end machine learning solutions, MLOps, and data visualization.",
+    title: "Alex Labuda | Data Scientist, Marketing Science",
+    description: "Data Scientist, Marketing Science, at Butler/Till. Bayesian marketing mix modeling, incrementality testing and causal inference for healthcare marketing.",
     url: "https://www.alex-labuda.com",
     siteName: "Alex Labuda Portfolio",
     images: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         url: "https://www.alex-labuda.com/images/headshot-portfolio.jpeg",
         width: 1200,
         height: 630,
-        alt: "Alex Labuda - Senior Data Scientist",
+        alt: "Alex Labuda",
       },
     ],
     locale: "en_US",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alex Labuda | Senior Data Scientist & ML Engineer",
-    description: "Senior Data Scientist with expertise in end-to-end machine learning solutions, MLOps, and data visualization.",
+    title: "Alex Labuda | Data Scientist, Marketing Science",
+    description: "Data Scientist, Marketing Science, at Butler/Till. Bayesian marketing mix modeling, incrementality testing and causal inference for healthcare marketing.",
     images: ["https://www.alex-labuda.com/images/headshot-portfolio.jpeg"],
   },
   robots: {
@@ -71,7 +71,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               "name": "Alex Labuda",
-              "jobTitle": "Senior Data Scientist",
+              "jobTitle": "Data Scientist, Marketing Science",
               "url": "https://www.alex-labuda.com",
               "image": "https://www.alex-labuda.com/images/headshot-portfolio.jpeg",
               "sameAs": [
@@ -79,6 +79,8 @@ export default function RootLayout({
                 "https://www.linkedin.com/in/alex-labuda"
               ],
               "knowsAbout": [
+                "Marketing Mix Modeling",
+                "Causal Inference",
                 "Machine Learning",
                 "Python",
                 "R",
@@ -92,7 +94,7 @@ export default function RootLayout({
               "knowsLanguage": ["English"],
               "alumniOf": {
                 "@type": "CollegeOrUniversity",
-                "name": "University"
+                "name": "SUNY New Paltz"
               },
               "skills": [
                 "Machine Learning",
@@ -110,7 +112,7 @@ export default function RootLayout({
               ],
               "worksFor": {
                 "@type": "Organization",
-                "name": "Current Employer"
+                "name": "Butler/Till"
               }
             })
           }}

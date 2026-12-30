@@ -607,27 +607,15 @@ export default function ContactPage() {
         <div className="mt-20">
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Frequently Asked Questions</h2>
           <div className="space-y-6">
-            <div className="bg-primary-50 rounded-lg shadow-sm overflow-hidden">
-              <div className="px-6 py-4 border-l-4 border-primary-500">
-                <h3 className="text-lg font-medium text-gray-900">Are you available for freelance work?</h3>
-              </div>
-              <div className="px-6 py-4 bg-white">
-                <p className="text-gray-600">
-                  Yes, I am available for select freelance opportunities that align with my expertise in 
-                  data science, machine learning, and advanced analytics. Feel free to contact me with project details.
-                </p>
-              </div>
-            </div>
-            
             <div className="bg-accent-50 rounded-lg shadow-sm overflow-hidden">
               <div className="px-6 py-4 border-l-4 border-accent-500">
                 <h3 className="text-lg font-medium text-gray-900">What types of projects do you typically work on?</h3>
               </div>
               <div className="px-6 py-4 bg-white">
                 <p className="text-gray-600">
-                  I specialize in developing end-to-end machine learning solutions, including predictive modeling, 
-                  customer segmentation, time-series forecasting, and building MLOps pipelines. I'm particularly 
-                  experienced in projects involving Python, R, SQL, and Google Cloud Platform.
+                  Mostly marketing measurement: marketing mix modeling, incrementality tests and causal inference, 
+                  with a focus on healthcare. I&apos;ve also built customer segmentation, forecasting and machine learning 
+                  pipelines on Google Cloud.
                 </p>
               </div>
             </div>
