@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import { DashboardList } from '@/app/components/DashboardList';
 import { ProjectList } from '@/app/components/ProjectList';
 import { projects } from '@/app/utils/projects';
 import { shareDetails } from '@/app/utils/share';
 
 const description =
-  'Case studies by Alex Labuda in media mix modeling, call transcript classification and customer segmentation, with interactive Tableau dashboards.';
+  'Case studies by Alex Labuda in media mix modeling, call transcript classification and customer segmentation.';
 
 export const metadata: Metadata = {
   title: 'Projects | Alex Labuda',
@@ -23,15 +22,6 @@ export default function ProjectsPage() {
       <div className="mt-12">
         <ProjectList projects={projects} headingLevel={2} />
       </div>
-
-      <section aria-labelledby="dashboards-heading" className="mt-16 sm:mt-20">
-        <h2 id="dashboards-heading" className="text-heading">
-          Tableau dashboards
-        </h2>
-        <div className="mt-8">
-          <DashboardList headingLevel={3} />
-        </div>
-      </section>
     </div>
   );
 }
