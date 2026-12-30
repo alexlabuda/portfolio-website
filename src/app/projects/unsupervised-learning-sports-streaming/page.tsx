@@ -3,6 +3,7 @@ import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
 import { Steps } from '@/app/components/case-study/Steps';
+import { ViewingPatterns } from '@/app/components/case-study/ViewingPatterns';
 import { shareCaseStudy } from '@/app/utils/share';
 
 const description =
@@ -27,27 +28,6 @@ const sections = [
           The marketing team put the segments to work immediately for campaign targeting. Subscribers
           fall into five groups by how they watch: Super, High, Moderate, Low and Dormant.
         </p>
-        <Figure
-          title="Heavy viewers get offers, and dormant ones are left alone"
-          caption="Segments are assigned from viewing behavior and refreshed every week."
-        >
-          <Rows
-            rows={[
-              {
-                term: 'Super',
-                detail: 'Retention offers, such as pausing instead of canceling, and premium feature upgrades.',
-              },
-              {
-                term: 'Across segments',
-                detail: 'Messages matched to their stage, sent through the customer data platform and email.',
-              },
-              {
-                term: 'Dormant',
-                detail: 'Kept out of re-engagement campaigns, because a reminder could prompt them to cancel.',
-              },
-            ]}
-          />
-        </Figure>
       </>
     ),
   },
@@ -138,6 +118,7 @@ const sections = [
 export default function SportsStreamingSegmentationPage() {
   return (
     <CaseStudyLayout
+      href="/projects/unsupervised-learning-sports-streaming"
       title="Segmenting viewers of a sports streaming service"
       summary="I grouped subscribers by how they watch, so the marketing team could decide who to reward, who to nudge and who to leave alone."
       facts={[
@@ -146,6 +127,14 @@ export default function SportsStreamingSegmentationPage() {
         { label: 'Platform', value: 'Google Cloud: Vertex AI, BigQuery, Cloud Storage' },
         { label: 'Built with', value: 'Python, scikit-learn, pandas, Kubeflow' },
       ]}
+      lead={
+        <Figure
+          title="Heavy viewers get offers, and dormant ones are left alone"
+          caption="Simulated viewing, not client data. Bigger dots mean more viewing that day. The real groups came from 19+ features, not just days watched, and are refreshed every week."
+        >
+          <ViewingPatterns />
+        </Figure>
+      }
       sections={sections}
     />
   );

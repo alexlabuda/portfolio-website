@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CallExample } from '@/app/components/case-study/CallExample';
 import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
@@ -135,6 +136,7 @@ const sections = [
 export default function EventDrivenPipelinePage() {
   return (
     <CaseStudyLayout
+      href="/projects/event-driven-ml-pipeline"
       title="Classifying sales calls as they arrive"
       summary="I built a pipeline that reads call center transcripts with a large language model and turns them into data the marketing team can act on."
       facts={[
@@ -143,6 +145,14 @@ export default function EventDrivenPipelinePage() {
         { label: 'Platform', value: 'Google Cloud: Vertex AI, BigQuery, Pub/Sub, Cloud Functions' },
         { label: 'Built with', value: 'Python, Gemini, LangChain, Kubeflow, pandas' },
       ]}
+      lead={
+        <Figure
+          title="A conversation becomes three labels marketing can use"
+          caption="Invented call and labels, not client data."
+        >
+          <CallExample />
+        </Figure>
+      }
       sections={sections}
     />
   );

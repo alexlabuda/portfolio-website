@@ -13,9 +13,12 @@ Values live in `src/app/globals.css` and are exposed as Tailwind classes in
 | Secondary text | `muted` | `#625559` |
 | Thin dividing lines | `rule` | `#dcd3d5` |
 | Light background bands | `panel` | `#f5f2f2` |
-| Links, main action, main data in a chart (burgundy) | `primary-600` | `#852142` |
+| Links, main action, and results in a chart, such as leads (burgundy) | `primary-600` | `#852142` |
 | Hover on the above | `primary-700`, `primary-800` | `#6b1834`, `#521228` |
-| Second color in a chart (slate), nowhere else | `accent-500` | `#54718c` |
+| What went in, such as ad spend, in a chart (slate), nowhere else | `accent-500` | `#54718c` |
+
+In charts, slate is always what went in and burgundy what came out. Transparency suffixes such
+as `bg-muted/50` do nothing with these colors, so use `opacity-50`.
 
 Form errors use `red-700`. Burgundy can read as "bad", so a chart must also show direction
 by position and a signed number.
@@ -45,14 +48,17 @@ figures, Source Sans 3 (`font-sans`, the default) for everything else. Don't add
 - `AnimatedButton`: calls to action. One `primary` per group; `variant="secondary"` or a
   `text-link` for the rest
 - `ProjectList`: project rows. Titles and summaries live in `src/app/utils/projects.ts`,
-  which the homepage and `/projects` share
-- `MediaMixResults`: percent-change bar chart, used on the homepage and in the media mix
-  modeling case study
-- `case-study/CaseStudyLayout`: every case study. Builds the contents list from its sections
+  which the homepage, `/projects` and the next-project links share
+- `ProjectSketch`: the small wordless drawing in each project row, based on that project's main
+  figure
+- `MediaMixResults`: ad spend changes, then the leads that followed. Used on the homepage and in
+  the media mix modeling case study
+- `case-study/CaseStudyLayout`: every case study. Shows the `lead` figure at full page width,
+  builds the contents list from its sections and links to the next project
 - `case-study/Figure`: any chart or diagram. The title states the finding
 - `case-study/Steps`, `case-study/Rows`: pipeline steps, and term-and-explanation rows
-- `case-study/ConceptCharts`: drawings with made-up shapes. Always caption them
-  "Illustration, not client data."
+- `case-study/ModelExplainer`, `case-study/CallExample`, `case-study/ViewingPatterns`: made-up
+  examples of the work. Always caption them as simulated or invented, "not client data"
 
 Light mode only. Don't add `dark:` classes.
 

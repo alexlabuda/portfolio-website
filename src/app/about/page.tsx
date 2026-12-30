@@ -42,7 +42,7 @@ const skillGroups = [
   },
 ];
 
-// Work history is also on the resume. Update both together.
+// Work history, current job first. A shorter version of the resume, so keep the facts in step.
 const jobs = [
   {
     title: 'Data Scientist II, Marketing Science',
@@ -63,8 +63,7 @@ const jobs = [
     points: [
       "Created event-driven pipelines, classifying thousands of call transcripts each week for a national closet remodeling brand using Vertex AI and LLMs.",
       "Developed an advanced unsupervised learning pipeline for a multi-billion-dollar sports streaming brand to power CDPs, marketing campaigns, and personalization strategies, from feature engineering to continuous training and deployment.",
-      "Mentored junior team members in Python, R, Google Cloud, machine learning operations and cloud-based deployment strategies.",
-      "Led internal coding workshops to build team data analytics capabilities and foster a culture of learning.",
+      "Mentored junior team members and led coding workshops in Python, R, Google Cloud and machine learning operations.",
     ],
   },
   {
@@ -73,11 +72,9 @@ const jobs = [
     dates: 'Jan 2022 – Dec 2024',
     points: [
       "Built and deployed predictive models on Vertex AI with automated monitoring, training and deployment.",
-      "Built and maintained interactive Tableau dashboards, surfacing real-time KPIs for stakeholders.",
       "Built multi-touch attribution models using GA4 data to analyze marketing impact across customer journeys.",
-      "Automated weekly email delivery of hundreds of Tableau reports, saving thousands of hours annually.",
-      "Executed time-series forecasting, Media Mix Modeling, customer segmentation, and ad-hoc statistical analyses to support marketing and strategic planning.",
-      "Authored internal and external whitepapers and blogs to share methodologies and thought leadership in applied data science.",
+      "Built interactive Tableau dashboards for stakeholders and automated weekly delivery of hundreds of reports, saving thousands of hours annually.",
+      "Ran forecasting, media mix modeling and customer segmentation to support marketing planning, and wrote whitepapers and blogs on the methods.",
     ],
   },
 ];
@@ -98,10 +95,10 @@ const education = [
 ];
 
 const certifications = [
-  { name: 'Introduction to LangGraph', issuer: 'LangChain', skills: 'Large language models, LLMOps' },
-  { name: 'Introduction to LangSmith', issuer: 'LangChain', skills: 'LLMOps' },
-  { name: 'DeepLearning.AI TensorFlow Developer', issuer: 'Coursera', skills: 'CNN, NLP, time series forecasting' },
-  { name: 'Data Science for Business', issuer: 'Business Science', skills: 'Machine learning, cluster analysis, R' },
+  { name: 'Introduction to LangGraph', issuer: 'LangChain' },
+  { name: 'Introduction to LangSmith', issuer: 'LangChain' },
+  { name: 'DeepLearning.AI TensorFlow Developer', issuer: 'Coursera' },
+  { name: 'Data Science for Business', issuer: 'Business Science' },
 ];
 
 export default function AboutPage() {
@@ -156,11 +153,17 @@ export default function AboutPage() {
         <h2 id="experience-heading" className="text-heading">
           Work experience
         </h2>
-        <ol className="mt-8 divide-y divide-rule border-y border-rule">
-          {jobs.map(({ title, company, dates, points }) => (
-            <li key={title} className="grid gap-4 py-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12">
+        <ol className="mt-8 border-b border-rule">
+          {jobs.map(({ title, company, dates, points }, i) => (
+            <li
+              key={title}
+              className={`grid gap-4 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12 ${
+                // The current job sits on a panel that reaches past the text on both sides.
+                i === 0 ? '-mx-5 bg-panel px-5 py-10 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8' : `py-8 ${i > 1 ? 'border-t border-rule' : ''}`
+              }`}
+            >
               <div>
-                <h3 className="text-subheading">{title}</h3>
+                <h3 className={i === 0 ? 'text-subheading sm:text-[1.75rem] sm:leading-tight' : 'text-subheading'}>{title}</h3>
                 <p className="mt-1 font-semibold text-primary-600">{company}</p>
                 <p className="text-base text-muted">{dates}</p>
               </div>
@@ -171,7 +174,7 @@ export default function AboutPage() {
               </ul>
             </li>
           ))}
-          <li className="grid gap-4 py-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12">
+          <li className="grid gap-4 border-t border-rule py-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12">
             <div>
               <h3 className="text-subheading">Derivatives Trader</h3>
               <p className="mt-1 font-semibold text-primary-600">Self-employed</p>
@@ -220,12 +223,10 @@ export default function AboutPage() {
           <h2 id="certifications-heading" className="text-heading">
             Certifications
           </h2>
-          <ul className="mt-6 space-y-6">
-            {certifications.map(({ name, issuer, skills }) => (
-              <li key={name}>
-                <h3 className="font-sans font-semibold leading-snug">{name}</h3>
-                <p className="mt-1 text-base">{issuer}</p>
-                <p className="text-base text-muted">{skills}</p>
+          <ul className="mt-6 space-y-4">
+            {certifications.map(({ name, issuer }) => (
+              <li key={name} className="leading-snug">
+                <span className="font-semibold">{name}</span>, <span className="text-muted">{issuer}</span>
               </li>
             ))}
           </ul>
