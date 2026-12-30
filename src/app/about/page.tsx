@@ -3,10 +3,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatedButton } from '@/app/components/AnimatedButton';
 import { getAssetPath } from '@/app/utils/paths';
+import { shareDetails } from '@/app/utils/share';
+
+const description =
+  'About Alex Labuda, Data Scientist, Marketing Science, at Butler/Till: work experience, skills, education and resume';
 
 export const metadata: Metadata = {
   title: 'About Me | Alex Labuda',
-  description: 'About Alex Labuda, Data Scientist, Marketing Science, at Butler/Till: work experience, skills, education and resume',
+  description,
+  openGraph: shareDetails({ title: 'About Me | Alex Labuda', description, path: '/about' }),
 };
 
 // Grouped as on the resume (public/documents/resume.pdf). Update both together.

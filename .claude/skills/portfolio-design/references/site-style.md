@@ -61,5 +61,3 @@ Light mode only. Don't add `dark:` classes.
 - Blog page is hidden in `src/app/_blog` until there are real posts. It is all "Coming Soon"
   cards with old dates, dead page links and the old card style, so rebuild it before
   bringing it back
-- The images shown when a case study link is shared still use the old purple and pink
-  illustrations

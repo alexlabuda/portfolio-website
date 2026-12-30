@@ -3,25 +3,16 @@ import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { Figure } from '@/app/components/case-study/Figure';
 import { Rows } from '@/app/components/case-study/Rows';
 import { Steps } from '@/app/components/case-study/Steps';
+import { shareCaseStudy } from '@/app/utils/share';
 
 export const metadata: Metadata = {
   title: 'Event-Driven Call Transcript Classification Pipeline with Vertex AI and Gemini | Alex Labuda',
   description: 'Case study on building an event-driven machine learning pipeline using Google Cloud Platform, Vertex AI and Gemini for real-time call transcript analysis for a custom closet company',
   keywords: 'Event-Driven Architecture, Machine Learning Pipeline, Vertex AI, Gemini, Call Transcript Analysis, MLOps, Python, GCP, Google Cloud Platform',
-  openGraph: {
-    title: 'Event-Driven Call Transcript Classification Pipeline with Vertex AI and Gemini',
-    description: 'Case study on implementing an end-to-end ML pipeline for real-time call transcript classification using Google Cloud Platform',
-    url: 'https://www.alex-labuda.com/projects/event-driven-ml-pipeline',
-    images: [
-      {
-        url: 'https://www.alex-labuda.com/images/2024_09-AI-Engineering-Sentiment-Analysis.png',
-        width: 1200,
-        height: 630,
-        alt: 'Event-Driven ML Pipeline Architecture',
-      },
-    ],
-    type: 'article',
-  },
+  openGraph: shareCaseStudy('/projects/event-driven-ml-pipeline', {
+    file: 'call-transcripts',
+    alt: 'Classifying sales calls as they arrive, in four steps: call tracking system, BigQuery, classification, customer data platform.',
+  }),
 };
 
 const sections = [

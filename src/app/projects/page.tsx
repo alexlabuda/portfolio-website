@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { DashboardList } from '@/app/components/DashboardList';
 import { ProjectList } from '@/app/components/ProjectList';
 import { projects } from '@/app/utils/projects';
+import { shareDetails } from '@/app/utils/share';
 
 const description =
   'Case studies by Alex Labuda in media mix modeling, call transcript classification and customer segmentation, with interactive Tableau dashboards.';
@@ -9,19 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: 'Projects | Alex Labuda',
   description,
-  openGraph: {
-    title: 'Projects | Alex Labuda',
-    description,
-    url: 'https://www.alex-labuda.com/projects',
-    images: [
-      {
-        url: 'https://www.alex-labuda.com/images/tableau_covid.png',
-        width: 1168,
-        height: 826,
-        alt: 'COVID-19 mobility dashboard by Alex Labuda',
-      },
-    ],
-  },
+  openGraph: shareDetails({ title: 'Projects | Alex Labuda', description, path: '/projects' }),
 };
 
 export default function ProjectsPage() {
