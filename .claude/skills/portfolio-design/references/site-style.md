@@ -1,63 +1,65 @@
 # The site's current style
 
-Recorded December 2026. If the code disagrees, trust the code and update this file.
+Recorded December 2026, after the "research report" redesign. If the code disagrees, trust
+the code and update this file.
 
 ## Color
-Defined as CSS variables in `src/app/globals.css` and exposed as Tailwind classes in
+Values live in `src/app/globals.css` and are exposed as Tailwind classes in
 `tailwind.config.js`.
 
 | Role | Class | Hex |
 |---|---|---|
-| Main action, links | `primary-600` | `#4e4076` |
-| Hover on the above | `primary-700` | `#5840a6` |
-| Bright purple, sparing | `primary-500` | `#7c5cfa` |
-| Tags | `primary-100` | `#e8def8` |
-| Panels | `primary-50` | `#f5f3fa` |
-| Footer | `primary-800` | `#2a2634` |
-| Pink panels | `accent-50` | `#fef2f5` |
-| Soft pink | `accent-100` | `#ffd8e4` |
-| Strong pink, sparing | `accent-500`, `accent-600` | `#ff4772`, `#e92c54` |
+| Text | `ink` | `#241a1d` |
+| Secondary text | `muted` | `#625559` |
+| Thin dividing lines | `rule` | `#dcd3d5` |
+| Light background bands | `panel` | `#f5f2f2` |
+| Links, main action, main data in a chart (burgundy) | `primary-600` | `#852142` |
+| Hover on the above | `primary-700`, `primary-800` | `#6b1834`, `#521228` |
+| Second color in a chart (slate), nowhere else | `accent-500` | `#54718c` |
 
-Text is `gray-900` for headings and `gray-600` or `gray-700` for body. The scale isn't even:
-`primary-700` is brighter than `primary-600`, and `primary-800` is darker than `primary-900`.
-
-The hero and closing section use the `bg-gradient-primary` class (pale purple to pale pink).
-`ParticlesBackground` finds the hero by `.relative.bg-gradient-primary`, so renaming either
-class stops the particles from drawing.
+Form errors use `red-700`. Burgundy can read as "bad", so a chart must also show direction
+by position and a signed number.
 
 ## Type
-- Geist is the one typeface, loaded in `layout.tsx` and set as Tailwind's default `sans`.
-  Set hierarchy with size and weight rather than adding a second face.
-- Page titles are `text-3xl sm:text-4xl font-bold`; the homepage name goes up to `text-6xl`.
-- Case study text uses Tailwind Typography (`prose prose-lg`).
+Both fonts are loaded in `layout.tsx`: Source Serif 4 (`font-serif`) for headings and large
+figures, Source Sans 3 (`font-sans`, the default) for everything else. Don't add a third.
+
+| Class | Use |
+|---|---|
+| `text-display` | Alex's name on the homepage |
+| `text-title` | Page titles |
+| `text-heading` | Section headings |
+| `text-subheading` | Item and figure titles |
+| `text-xl` | Introductory paragraph |
+| `text-lg` (body default), `text-base` | Body text, small text. Nothing smaller |
+
+`h1` to `h3` are serif automatically.
 
 ## Layout
-- Main pages: `max-w-6xl mx-auto px-4 sm:px-6 lg:px-8`
-- Case studies: `max-w-5xl`, with sections in white panels over the hexagon background
+- `page-width` sets the page container. Keep running text to `max-w-2xl` or `max-w-3xl`.
+- Left-aligned. Separate things with space and `border-rule` lines, not cards or shadows.
+- `text-link` is the one link style.
+- No animation beyond hover color changes.
 
 ## Components to reuse (`src/app/components/`)
-- `AnimatedButton`: calls to action. One `primary` (purple) per group, `variant="secondary"`
-  (white with a purple outline) for the rest. Don't put white text on `accent-500` or
-  `accent-600`; the contrast is too low
-- `MediaMixResults`: small percent-change bar chart, used for the homepage's lead project.
-  Its figures must match the media mix modeling case study
-- `TableOfContents`, `ScrollToTop`, `GradientReadingProgressBar`: case study pages
-- `ParticlesBackground` (home) and `HexagonParticlesBackground` (case studies)
-- `MLWorkflowDiagram` and `MLPipelineFlow`, through their `...Wrapper` files: interactive
-  pipeline diagrams
+- `AnimatedButton`: calls to action. One `primary` per group; `variant="secondary"` or a
+  `text-link` for the rest
+- `ProjectList`: project rows. Titles and summaries live in `src/app/utils/projects.ts`,
+  which the homepage and `/projects` share
+- `DashboardList`: Tableau previews
+- `MediaMixResults`: percent-change bar chart, used on the homepage and in the media mix
+  modeling case study
+- `case-study/CaseStudyLayout`: every case study. Builds the contents list from its sections
+- `case-study/Figure`: any chart or diagram. The title states the finding
+- `case-study/Steps`, `case-study/Rows`: pipeline steps, and term-and-explanation rows
+- `case-study/ConceptCharts`: drawings with made-up shapes. Always caption them
+  "Illustration, not client data."
 
-`BubbleParticlesBackground` and `EnhancedReadingLayout` aren't used anywhere.
-
-Light mode only. `ThemeProvider` removes the `dark` class, so leftover `dark:` classes do
-nothing. Don't add more.
+Light mode only. Don't add `dark:` classes.
 
 ## Known weak spots
-Fix these when a task touches them, and mention them otherwise.
-
 - Blog page is hidden in `src/app/_blog` until there are real posts. It is all "Coming Soon"
-  cards with old dates and dead page links, so rebuild it before bringing it back
-- Particle backgrounds ignore `prefers-reduced-motion`
-- Media mix modeling diagram is generic, and its labels are unreadable on phones
-- Purple and pink alternate across card grids without meaning anything
-- `TableOfContents` logs debug messages to visitors' browser consoles
-- Several images are 600 KB to 2.2 MB, and a static export doesn't shrink them
+  cards with old dates, dead page links and the old card style, so rebuild it before
+  bringing it back
+- The images shown when a case study link is shared still use the old purple and pink
+  illustrations

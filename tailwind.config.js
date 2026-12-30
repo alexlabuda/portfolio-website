@@ -53,27 +53,6 @@ module.exports = {
           950: 'var(--color-accent-950)',
         },
       },
-      backgroundImage: {
-        'gradient-primary': 'linear-gradient(to bottom right, var(--color-primary-50), var(--color-accent-100))',
-      },
-      typography: (theme) => ({
-        DEFAULT: {
-          css: {
-            a: {
-              color: 'var(--color-primary-600)',
-              '&:hover': {
-                color: 'var(--color-primary-700)',
-              },
-            },
-            'h1, h2, h3, h4, h5, h6': {
-              color: theme('colors.gray.900'),
-              '.dark &': {
-                color: theme('colors.white'),
-              },
-            },
-          },
-        },
-      }),
     },
   },
   plugins: [

@@ -36,9 +36,6 @@ published, and never commit source notes or decks.
 - Explain a method in a sentence before naming its library.
 - Aim for a five-minute read. Don't repeat the overview in the conclusion.
 
-Existing case studies run longer and repeat themselves. Follow their components, not their
-length.
-
 ## 3. Build it
 
 Start from `src/app/projects/media-mix-modeling-home-services/page.tsx` and use the
@@ -46,12 +43,12 @@ Start from `src/app/projects/media-mix-modeling-home-services/page.tsx` and use 
 
 - [ ] Page at `src/app/projects/<short-descriptive-name>/page.tsx`
 - [ ] `metadata` with its own title, description and full `openGraph`, including `url`
-- [ ] `TableOfContents`, `ScrollToTop` and `GradientReadingProgressBar`, with an `id` on each
-      `h2` (the table of contents needs them)
+- [ ] Built with `CaseStudyLayout`, with sections in this order: Result, Problem, Approach,
+      Key decisions
 - [ ] One real visual, readable on a phone, using `getAssetPath`, with alt text that states
       what it shows, ideally under 300 KB
-- [ ] Matching card on `/projects`
-- [ ] Homepage card, only if Alex wants it featured
+- [ ] Entry in `src/app/utils/projects.ts`, which feeds `/projects` and the homepage. The
+      homepage features the first entry separately and lists the rest
 - [ ] Matching name, numbers and dates everywhere the project appears, including `/about`
 
 Renaming a published page's folder breaks existing links, and a static site can't redirect.

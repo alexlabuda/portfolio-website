@@ -13,10 +13,10 @@ precise, calm and clearly made for a data scientist.
 Read [references/site-style.md](references/site-style.md) first. It lists the real colors,
 fonts and components, and the known weak spots.
 
-## Direction: evolve, don't replace
+## Direction: a research report
 
-Keep what people would recognize: deep purple with soft pink, the friendly portrait, and
-the light background. Push these further:
+Alex chose this direction in December 2026: burgundy and slate, serif headings, few boxes,
+results first. Keep to it, along with the friendly portrait and the light background:
 
 - **Typography does the heavy lifting.** Make a clear step between page title, section
   heading and body. Prefer size, weight and space over boxes and tints.
@@ -26,12 +26,11 @@ the light background. Push these further:
   list, a table, a two-column layout or plain spacing first.
 - **Vary the layout by importance.** The strongest project deserves more room than the
   third. Left-align by default; center only short hero or closing text.
-- **Purple leads, pink accents.** Don't alternate the two just to fill a grid. Color should
-  mean something: a link, the main action, a highlighted data series.
-- **One purposeful moment of motion per page**, at most. Never fade in every section or
-  scale every card on hover.
+- **Color means something.** Burgundy is a link, the main action or the main data. Slate is
+  only the second color in a chart.
+- **No motion** beyond hover color changes.
 
-A bigger change of identity (new palette, dropping the particles, new page structure)
+A bigger change of identity (new palette, new fonts, new page structure)
 needs Alex's agreement first. Offer two or three directions with a short reason for each.
 
 ## Process
@@ -50,8 +49,7 @@ needs Alex's agreement first. Offer two or three directions with a short reason 
 
 These read as generated or generic:
 
-- Purple-to-blue gradients, glows and gradient text. The palette is close to that cliché,
-  so use it flat and with restraint.
+- Gradients, glows and gradient text. Use color flat and with restraint.
 - An icon in a tinted rounded square above every heading.
 - All-caps labels, numbered markers for things that aren't a sequence, or one word in a
   headline styled differently.
@@ -69,8 +67,8 @@ truthfulness rules in `CLAUDE.md`.
 ## Minimum quality
 
 - Works at 390px wide with no sideways scrolling, and labels in images stay readable.
-- Text contrast is at least 4.5:1, or 3:1 for large text. Check pink on white and text over
-  gradients in particular.
+- Text contrast is at least 4.5:1, or 3:1 for large text. Check
+  small text on the light panels in particular.
 - Visible keyboard focus, and body lines under about 75 characters.
 - Animation stops under `prefers-reduced-motion`.
 - Charts use the site palette, label data directly where possible, don't rely on color

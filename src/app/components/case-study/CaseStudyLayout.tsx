@@ -57,7 +57,7 @@ export function CaseStudyLayout({ title, summary, facts, sections }: CaseStudyLa
               <div className="mt-5 space-y-5 leading-relaxed">{content}</div>
             </section>
           ))}
-          <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-rule pt-8">
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
             <Link href="/contact" className="text-link">
               Ask me about this project
             </Link>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { CaseStudyLayout } from '@/app/components/case-study/CaseStudyLayout';
 import { CarryoverChart, SaturationChart } from '@/app/components/case-study/ConceptCharts';
 import { Figure } from '@/app/components/case-study/Figure';
+import { Rows } from '@/app/components/case-study/Rows';
 import { MediaMixResults } from '@/app/components/MediaMixResults';
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Media Mix Modeling for Home Services Marketing | Alex Labuda',
     description: 'Case study: Using Meta\'s Robyn and custom data pipelines to maximize marketing ROI for a home services client, resulting in 44% YoY lead growth.',
+    url: 'https://www.alex-labuda.com/projects/media-mix-modeling-home-services',
     images: [
       {
         url: 'https://www.alex-labuda.com/images/MixMediaModeling.png',
@@ -96,35 +98,30 @@ const sections = [
     id: 'decisions',
     title: 'Key decisions',
     content: (
-      <dl className="divide-y divide-rule border-y border-rule">
-        {[
+      <Rows
+        rows={[
           {
-            choice: 'Robyn over a custom model',
-            reason:
+            term: 'Robyn over a custom model',
+            detail:
               'Automated tuning and a built-in optimizer meant faster iteration and trade-offs the client could see.',
           },
           {
-            choice: 'Impressions over spend',
-            reason:
+            term: 'Impressions over spend',
+            detail:
               'Impressions reflect what people were exposed to. Spend was kept for calculating return.',
           },
           {
-            choice: 'Weather as a control',
-            reason:
+            term: 'Weather as a control',
+            detail:
               'It significantly improved accuracy, because demand for home services follows the seasons.',
           },
           {
-            choice: 'Several models, shown gradually',
-            reason:
+            term: 'Several models, shown gradually',
+            detail:
               'Sharing more than one model, with visual summaries, built trust and eased the resistance to cutting TV.',
           },
-        ].map(({ choice, reason }) => (
-          <div key={choice} className="grid gap-1 py-5 sm:grid-cols-[2fr_3fr] sm:gap-8">
-            <dt className="font-serif text-subheading">{choice}</dt>
-            <dd>{reason}</dd>
-          </div>
-        ))}
-      </dl>
+        ]}
+      />
     ),
   },
 ];

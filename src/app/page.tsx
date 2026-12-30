@@ -2,24 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatedButton } from '@/app/components/AnimatedButton';
 import { MediaMixResults } from '@/app/components/MediaMixResults';
-import { getAssetPath } from './utils/paths';
-
-const otherProjects = [
-  {
-    href: '/projects/event-driven-ml-pipeline',
-    title: 'Classifying sales calls as they arrive',
-    description:
-      'An event-driven pipeline that reads call center transcripts with Gemini and sends product interest and purchase intent to the customer data platform.',
-    tools: 'Python, Vertex AI, Kubeflow, Gemini',
-  },
-  {
-    href: '/projects/unsupervised-learning-sports-streaming',
-    title: 'Segmenting viewers of a sports streaming service',
-    description:
-      'A weekly pipeline that groups subscribers by how they watch, so marketing can tailor retention offers and messages.',
-    tools: 'Python, scikit-learn, BigQuery, Vertex AI',
-  },
-];
+import { ProjectList } from '@/app/components/ProjectList';
+import { getAssetPath } from '@/app/utils/paths';
+import { projects } from '@/app/utils/projects';
 
 const expertise = [
   {
@@ -99,27 +84,9 @@ export default function Home() {
         <h2 id="projects-heading" className="text-heading">
           More projects
         </h2>
-        <ul className="mt-8 divide-y divide-rule border-y border-rule">
-          {otherProjects.map(({ href, title, description, tools }) => (
-            <li key={href} className="grid gap-3 py-8 lg:grid-cols-[5fr_6fr] lg:gap-20">
-              <h3 className="text-subheading">
-                <Link
-                  href={href}
-                  className="transition-colors hover:text-primary-600 hover:underline hover:decoration-1 hover:underline-offset-4"
-                >
-                  {title}
-                </Link>
-              </h3>
-              <div>
-                <p className="leading-relaxed">{description}</p>
-                <p className="mt-2 text-base text-muted">{tools}</p>
-                <Link href={href} aria-label={`Read the case study: ${title}`} className="text-link mt-4 inline-block">
-                  Read the case study
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <ProjectList projects={projects.slice(1)} headingLevel={3} />
+        </div>
         <p className="mt-8">
           I also publish interactive work in Tableau.{' '}
           <Link href="/visualizations" className="text-link">

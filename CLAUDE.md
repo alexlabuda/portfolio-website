@@ -31,9 +31,9 @@ There is no test suite.
 - `next-sitemap` writes `sitemap.xml` and `robots.txt` to `out/`. Don't put copies in
   `public/`; they go stale and get deployed.
 - `layout.tsx` sets a relative canonical URL that resolves for each page. Don't hardcode one.
-- Page text lives directly in each `page.tsx`. There is no CMS or content folder.
-- The same project is described on its own page, on `/projects` and sometimes on the
-  homepage. Update all of them together. Work history is both on `/about` and in
+- Other page text lives directly in each `page.tsx`. There is no CMS or content folder.
+- The same project is described on its own page and in `src/app/utils/projects.ts`, which
+  feeds `/projects` and the homepage. Update both together. Work history is both on `/about` and in
   `public/documents/resume.pdf`.
 - `.cursorrules` is generic and partly wrong for this repo (it recommends API routes and
   `getServerSideProps`). Follow this file instead.
