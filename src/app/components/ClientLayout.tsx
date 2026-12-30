@@ -46,7 +46,7 @@ export default function ClientLayout({
               </div>
             </div>
             <div className="mt-8 border-t border-primary-700 pt-8 md:flex md:items-center md:justify-between">
-              <p className="text-sm text-primary-200">© 2024 Alex Labuda. All rights reserved.</p>
+              <p className="text-sm text-primary-200">© Alex Labuda. All rights reserved.</p>
               <p className="text-sm text-primary-200 mt-4 md:mt-0">Built with Next.js and deployed via GitHub Pages</p>
             </div>
           </div>

@@ -225,7 +225,8 @@ export default function AboutPage() {
               <p>
                 I'm a data scientist on the marketing science side of Butler/Till, an agency, where I measure 
                 healthcare marketing. I use Bayesian marketing mix modeling, incrementality testing and causal inference 
-                to connect media spend to patient and prescriber outcomes.
+                to connect media spend to patient and prescriber outcomes. I have 10+ years of quantitative modeling 
+                experience, starting with options trading.
               </p>
               <p>
                 I also built the team's marketing mix modeling pipeline and project process. Before that, I spent 
@@ -384,6 +385,18 @@ export default function AboutPage() {
                       </ul>
                     </div>
                   </div>
+                </div>
+
+                {/* Earlier experience */}
+                <div className="sm:px-5">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Earlier experience</h3>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h4 className="font-semibold text-gray-900">Derivatives Trader, self-employed</h4>
+                    <p className="text-sm text-gray-600">Jan 2015 - Oct 2020</p>
+                  </div>
+                  <p className="mt-1 text-gray-600">
+                    Designed and backtested quantitative options strategies, modeling pricing, volatility and Greeks to guide trades.
+                  </p>
                 </div>
               </div>
             </div>
