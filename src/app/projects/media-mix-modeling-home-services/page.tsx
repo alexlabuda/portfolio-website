@@ -46,7 +46,7 @@ const sections = [
     content: (
       <>
         <p>
-          The client advertised on TV, search, display and social, but couldn&apos;t tell which of
+          The client advertised on TV, radio, search, display and social, but couldn&apos;t tell which of
           them brought in leads. Three things stood in the way:
         </p>
         <ul className="list-disc space-y-2 pl-5 marker:text-muted">
